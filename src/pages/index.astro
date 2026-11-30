@@ -218,7 +218,7 @@ const siteConfig = await getSiteConfig();
                       {member.name}
                     </h4>
                     <p class="text-xs sm:text-sm text-brand-aqua font-medium">
-                      {member.role}
+                      {member.role}{member.collegiateNumber && !member.role.includes(member.collegiateNumber) ? ` · N.º Col. ${member.collegiateNumber}` : ''}
                     </p>
                   </div>
 
@@ -619,6 +619,8 @@ const siteConfig = await getSiteConfig();
                     <HeartHandshake class="w-6 h-6" />
                   ) : t.id === 'isabel' ? (
                     <Sparkles class="w-6 h-6 text-[#0284C7]" />
+                  ) : (t.id === 'ninos' || t.name.toLowerCase().includes('niño')) ? (
+                    <Sparkles class="w-6 h-6 text-brand-aqua" />
                   ) : t.id === 'ingles' ? (
                     <Globe class="w-6 h-6 text-indigo-600" />
                   ) : t.id === 'supervision' ? (

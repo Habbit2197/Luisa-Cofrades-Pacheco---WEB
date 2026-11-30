@@ -214,6 +214,17 @@ export const DEFAULT_CONFIG: SiteConfig = {
       photoUrl: '/assets/media/alba.jpeg',
       tags: ['Graduada UPSA', 'Terapia Familiar e Infantil', 'Acompañamiento y Demencias'],
       citaLink: '#contacto'
+    },
+    {
+      id: 'ana-pardo',
+      name: 'Ana Pardo',
+      role: 'Psicóloga Sanitaria',
+      collegiateNumber: 'CL06485',
+      healthRegistry: '',
+      bio: 'Psicóloga Sanitaria. Licenciada en Psicología por la Universidad Complutense de Madrid. Terapeuta psicodramatista. Mi enfoque integra las terapias humanistas, contextuales y de tercera generación, y el trabajo en trauma y EMDR. Cuento con amplia experiencia en el ámbito educativo y en el trabajo con infancia, adolescencia y familias. Entiendo la terapia como un espacio de confianza y colaboración, donde la cercanía y la escucha se unen a un trabajo profesional, riguroso y adaptado a las necesidades de cada persona.',
+      photoUrl: '/assets/media/Ana_pardo.jpeg',
+      tags: ['Psicóloga Sanitaria', 'Terapia EMDR', 'Psicodrama', 'Infancia y Adolescencia'],
+      citaLink: '#contacto'
     }
   ],
   servicios: [
@@ -311,16 +322,6 @@ export const DEFAULT_CONFIG: SiteConfig = {
         highlight: true
       },
       {
-        id: 'ninos',
-        name: 'Individual · Sesión con niños',
-        price: '70 €',
-        duration: '50 minutos',
-        tag: 'Infanto-Juvenil',
-        modality: 'Consulta adaptada en Salamanca',
-        description: 'Acompañamiento a niños y adolescentes mediante técnicas adaptadas (EMDR Caja de Arena, expresión y juego) y orientación a progenitores.',
-        highlight: false
-      },
-      {
         id: 'isabel',
         name: 'Sesión con Isabel',
         price: '90 €',
@@ -328,6 +329,16 @@ export const DEFAULT_CONFIG: SiteConfig = {
         tag: 'Equipo Clínico',
         modality: 'Atención clínica personalizada',
         description: 'Atención psicoterapéutica especializada y cercana con Isabel, orientada a tus necesidades y objetivos terapéuticos.',
+        highlight: false
+      },
+      {
+        id: 'ninos',
+        name: 'Sesión con niños (infanto-juvenil)',
+        price: '70 €',
+        duration: '50 minutos',
+        tag: 'Infanto-Juvenil',
+        modality: 'Consulta adaptada en Salamanca',
+        description: 'Acompañamiento a niños y adolescentes mediante técnicas adaptadas (EMDR Caja de Arena, expresión y juego) y orientación a familias.',
         highlight: false
       },
       {
@@ -451,7 +462,20 @@ export async function getSiteConfig(): Promise<SiteConfig> {
       };
     });
 
-    // Normalización robusta de tarifas para preservar siempre description y desc
+    // 1. Sincronización del equipo: Garantizar que Ana Pardo esté presente aunque KV ya exista
+    let mergedTeam: TeamMember[] = Array.isArray(parsed.team) && parsed.team.length > 0
+      ? [...parsed.team]
+      : [...DEFAULT_CONFIG.team];
+
+    const hasAnaPardo = mergedTeam.some(m => m.id === 'ana-pardo');
+    if (!hasAnaPardo) {
+      const defaultAna = DEFAULT_CONFIG.team.find(m => m.id === 'ana-pardo');
+      if (defaultAna) {
+        mergedTeam.push(defaultAna);
+      }
+    }
+
+    // 2. Normalización de tarifas para preservar description y desc
     const rawTarifasItems = Array.isArray(parsed.tarifas?.items) && parsed.tarifas.items.length > 0
       ? parsed.tarifas.items
       : DEFAULT_CONFIG.tarifas.items;
@@ -477,6 +501,37 @@ export async function getSiteConfig(): Promise<SiteConfig> {
       };
     });
 
+    // 3. Sincronización de orden de tarifas: Colocar sesión de niños antes de inglés y supervisión
+    let ninosItem = normalizedTarifasItems.find(t => t.id === 'ninos' || t.name.toLowerCase().includes('niñ'));
+    if (!ninosItem) {
+      const defaultNinos = DEFAULT_CONFIG.tarifas.items.find(t => t.id === 'ninos');
+      if (defaultNinos) {
+        ninosItem = { ...defaultNinos };
+      }
+    }
+
+    const itemsWithoutNinos = normalizedTarifasItems.filter(t => t !== ninosItem && t.id !== 'ninos' && !t.name.toLowerCase().includes('niñ'));
+
+    let mergedTarifasItems: TarifItem[];
+    if (ninosItem) {
+      const inglesIdx = itemsWithoutNinos.findIndex(t => t.id === 'ingles' || t.name.toLowerCase().includes('inglés'));
+      const supervisionIdx = itemsWithoutNinos.findIndex(t => t.id === 'supervision' || t.name.toLowerCase().includes('supervisión'));
+
+      let insertIdx = itemsWithoutNinos.length;
+      if (inglesIdx !== -1 && supervisionIdx !== -1) {
+        insertIdx = Math.min(inglesIdx, supervisionIdx);
+      } else if (inglesIdx !== -1) {
+        insertIdx = inglesIdx;
+      } else if (supervisionIdx !== -1) {
+        insertIdx = supervisionIdx;
+      }
+
+      itemsWithoutNinos.splice(insertIdx, 0, ninosItem);
+      mergedTarifasItems = itemsWithoutNinos;
+    } else {
+      mergedTarifasItems = itemsWithoutNinos;
+    }
+
     // Merge profundo y seguro
     return {
       banner: {
@@ -491,12 +546,12 @@ export async function getSiteConfig(): Promise<SiteConfig> {
         ...DEFAULT_CONFIG.about,
         ...(parsed.about || {})
       },
-      team: Array.isArray(parsed.team) && parsed.team.length > 0 ? parsed.team : DEFAULT_CONFIG.team,
+      team: mergedTeam,
       servicios: normalizedServicios,
       tarifas: {
         ...DEFAULT_CONFIG.tarifas,
         ...(parsed.tarifas || {}),
-        items: normalizedTarifasItems
+        items: mergedTarifasItems
       },
       citaYContacto: {
         ...DEFAULT_CONFIG.citaYContacto,

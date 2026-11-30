@@ -1356,14 +1356,18 @@ const config = await getSiteConfig();
               </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
                 <label class="block text-[11px] font-semibold text-gray-600 mb-1">Nombre completo</label>
                 <input type="text" class="team-name w-full px-3 py-1.5 rounded-xl bg-white border border-gray-200 text-xs sm:text-sm text-gray-800" value="${m.name || ''}" />
               </div>
               <div>
-                <label class="block text-[11px] font-semibold text-gray-600 mb-1">Cargo y Colegiación</label>
+                <label class="block text-[11px] font-semibold text-gray-600 mb-1">Cargo y Especialidad</label>
                 <input type="text" class="team-role w-full px-3 py-1.5 rounded-xl bg-white border border-gray-200 text-xs sm:text-sm text-gray-800" value="${m.role || ''}" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-gray-600 mb-1">N.º Colegiada/o</label>
+                <input type="text" class="team-colnum w-full px-3 py-1.5 rounded-xl bg-white border border-gray-200 text-xs sm:text-sm text-gray-800" value="${m.collegiateNumber || ''}" placeholder="Ej: CL06485" />
               </div>
             </div>
 
@@ -1396,6 +1400,11 @@ const config = await getSiteConfig();
 
           const roleInput = card.querySelector('.team-role');
           roleInput.addEventListener('input', (e) => { m.role = e.target.value; setDirty(true); });
+
+          const colnumInput = card.querySelector('.team-colnum');
+          if (colnumInput) {
+            colnumInput.addEventListener('input', (e) => { m.collegiateNumber = e.target.value; setDirty(true); });
+          }
 
           const bioInput = card.querySelector('.team-bio');
           bioInput.addEventListener('input', (e) => { m.bio = e.target.value; setDirty(true); });
@@ -1461,8 +1470,9 @@ const config = await getSiteConfig();
             id: 'team-' + Date.now(),
             name: '',
             role: 'Psicóloga Sanitaria',
+            collegiateNumber: '',
             bio: '',
-            photoUrl: '/assets/media/alba.jpeg',
+            photoUrl: '/assets/media/Ana_pardo.jpeg',
             tags: ['Atención Clínica'],
             citaLink: '#contacto'
           });
