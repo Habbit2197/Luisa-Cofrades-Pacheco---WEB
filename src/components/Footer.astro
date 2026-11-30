@@ -14,10 +14,10 @@ const images = config.images || DEFAULT_CONFIG.images;
 <footer class="bg-brand-graphite text-white border-t border-gray-700/50 relative">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
     
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-16 border-b border-white/10">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12 pb-16 border-b border-white/10">
       
-      <!-- Columna 1: Identidad y Misión (5 columnas) -->
-      <div class="lg:col-span-5 space-y-5">
+      <!-- Columna 1: Identidad y Misión (4 columnas) -->
+      <div class="lg:col-span-4 space-y-5">
         <div class="flex items-center gap-3">
           <img 
             src={images.logo || "/assets/branding/cropped-logo-simbolo404x.png"} 
@@ -55,7 +55,41 @@ const images = config.images || DEFAULT_CONFIG.images;
         </div>
       </div>
 
-      <!-- Columna 2: Sedes y Ubicaciones (3 columnas) -->
+      <!-- Columna 2: Navegación y Enlaces Rápidos (2 columnas) -->
+      <div class="lg:col-span-2 space-y-4">
+        <h4 class="text-xs font-semibold uppercase tracking-wider text-white/90">
+          Navegación
+        </h4>
+        <ul class="space-y-2.5 text-sm text-gray-300">
+          <li>
+            <a href="/#sobre-mi" class="hover:text-brand-aqua transition-colors inline-flex items-center">
+              Sobre mí
+            </a>
+          </li>
+          <li>
+            <a href="/#equipo" class="hover:text-brand-aqua transition-colors inline-flex items-center">
+              Equipo
+            </a>
+          </li>
+          <li>
+            <a href="/#nuestro-espacio" class="hover:text-brand-aqua transition-colors inline-flex items-center">
+              Nuestro espacio
+            </a>
+          </li>
+          <li>
+            <a href="/#tarifas" class="hover:text-brand-aqua transition-colors inline-flex items-center">
+              Tarifas
+            </a>
+          </li>
+          <li>
+            <a href="/#contacto" class="hover:text-brand-aqua transition-colors inline-flex items-center">
+              Contacto
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Columna 3: Sedes y Ubicaciones (3 columnas) -->
       <div class="lg:col-span-3 space-y-4">
         <h4 class="text-xs font-semibold uppercase tracking-wider text-white/90">
           Consultas Presenciales
@@ -89,8 +123,8 @@ const images = config.images || DEFAULT_CONFIG.images;
         </div>
       </div>
 
-      <!-- Columna 3: Contacto y Redes (4 columnas) -->
-      <div class="lg:col-span-4 space-y-4">
+      <!-- Columna 4: Contacto y Redes (3 columnas) -->
+      <div class="lg:col-span-3 space-y-4">
         <h4 class="text-xs font-semibold uppercase tracking-wider text-white/90">
           Atención y Citas
         </h4>

@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /api/
 
-Sitemap: https://luisacofrades.com/sitemap-index.xml
+Sitemap: https://luisacofrades.com/sitemap.xml
 
