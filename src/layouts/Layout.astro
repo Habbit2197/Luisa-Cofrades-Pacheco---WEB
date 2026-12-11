@@ -10,16 +10,18 @@ interface Props {
   image?: string;
   ogImage?: string;
   type?: 'website' | 'article';
+  canonical?: string;
 }
 
 const {
   title = "Psicología para vivir centro de Luisa Cofrades.",
   description = "¿Cómo podemos ayudarte? Equipo especializado en trauma y experiencias adversas.",
   image = Astro.props.ogImage || "/assets/branding/og-image.jpg",
-  type
+  type,
+  canonical
 } = Astro.props;
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const canonicalURL = canonical ? new URL(canonical) : new URL(Astro.url.pathname, Astro.site);
 const ogImageURL = new URL(image, Astro.site);
 
 const isBlogPost = Astro.url.pathname.startsWith('/blog/') && Astro.url.pathname !== '/blog/' && Astro.url.pathname !== '/blog';
@@ -107,19 +109,19 @@ const ogType = type || (isBlogPost ? 'article' : 'website');
             {
               "@type": "WebPage",
               "name": "Sobre mí",
-              "url": "https://luisacofrades.com/#sobre-mi",
+              "url": "https://luisacofrades.com/sobre-mi",
               "description": "Trayectoria, acreditaciones y enfoque terapéutico de Luisa Cofrades Pacheco."
             },
             {
               "@type": "WebPage",
               "name": "Equipo",
-              "url": "https://luisacofrades.com/#equipo",
+              "url": "https://luisacofrades.com/equipo",
               "description": "Equipo de psicólogas sanitarias colaboradoras del centro."
             },
             {
               "@type": "WebPage",
               "name": "Nuestro espacio",
-              "url": "https://luisacofrades.com/#nuestro-espacio",
+              "url": "https://luisacofrades.com/nuestro-espacio",
               "description": "Instalaciones y consultas en el centro de Salamanca."
             },
             {
@@ -168,9 +170,9 @@ const ogType = type || (isBlogPost ? 'article' : 'website');
           <!-- Navegación desktop: enlaces de navegación -->
           <nav class="hidden md:flex items-center gap-6 lg:gap-8 xl:gap-10 text-sm font-medium text-brand-graphite/80">
             <a href="/" class="hover:text-brand-aqua transition-colors">Inicio</a>
-            <a href="/#sobre-mi" class="hover:text-brand-aqua transition-colors">Sobre mí</a>
-            <a href="/#equipo" class="hover:text-brand-aqua transition-colors">Equipo</a>
-            <a href="/#nuestro-espacio" class="hover:text-brand-aqua transition-colors">Nuestro espacio</a>
+            <a href="/sobre-mi" class="hover:text-brand-aqua transition-colors">Sobre mí</a>
+            <a href="/equipo" class="hover:text-brand-aqua transition-colors">Equipo</a>
+            <a href="/nuestro-espacio" class="hover:text-brand-aqua transition-colors">Nuestro espacio</a>
             
             <!-- Menú Desplegable Especialidades -->
             <div class="relative group py-2">
@@ -272,9 +274,9 @@ const ogType = type || (isBlogPost ? 'article' : 'website');
       >
         <div class="flex flex-col gap-3 text-base font-medium text-brand-graphite">
           <a href="/" class="mobile-nav-link py-2 border-b border-gray-100 hover:text-brand-aqua transition-colors">Inicio</a>
-          <a href="/#sobre-mi" class="mobile-nav-link py-2 border-b border-gray-100 hover:text-brand-aqua transition-colors">Sobre mí</a>
-          <a href="/#equipo" class="mobile-nav-link py-2 border-b border-gray-100 hover:text-brand-aqua transition-colors">Equipo</a>
-          <a href="/#nuestro-espacio" class="mobile-nav-link py-2 border-b border-gray-100 hover:text-brand-aqua transition-colors">Nuestro espacio</a>
+          <a href="/sobre-mi" class="mobile-nav-link py-2 border-b border-gray-100 hover:text-brand-aqua transition-colors">Sobre mí</a>
+          <a href="/equipo" class="mobile-nav-link py-2 border-b border-gray-100 hover:text-brand-aqua transition-colors">Equipo</a>
+          <a href="/nuestro-espacio" class="mobile-nav-link py-2 border-b border-gray-100 hover:text-brand-aqua transition-colors">Nuestro espacio</a>
           
           <!-- Especialidades Móvil: Sub-enlaces directos con sangría pl-4 -->
           <div class="py-2 border-b border-gray-100">

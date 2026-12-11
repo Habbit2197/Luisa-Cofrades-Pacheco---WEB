@@ -1,0 +1,23 @@
+---
+export const prerender = false;
+
+import Layout from '../layouts/Layout.astro';
+import LandingContent from '../components/LandingContent.astro';
+import { getSiteConfig } from '../lib/siteConfig';
+import siteData from '../../data.json';
+
+const postsDestacados = (siteData.posts || []).slice(0, 3);
+const siteConfig = await getSiteConfig();
+---
+
+<Layout 
+  title="Sobre mí | Luisa Cofrades Psicología"
+  description="Conoce a Luisa Cofrades Pacheco, Psicóloga General Sanitaria y Psicoterapeuta acreditada EuroPsy en Salamanca. Especialista en EMDR, trauma complejo y apego."
+  canonical="https://luisacofrades.com/sobre-mi"
+>
+  <LandingContent 
+    siteConfig={siteConfig} 
+    postsDestacados={postsDestacados} 
+    targetSection="sobre-mi" 
+  />
+</Layout>

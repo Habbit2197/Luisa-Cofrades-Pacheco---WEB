@@ -1,0 +1,23 @@
+---
+export const prerender = false;
+
+import Layout from '../layouts/Layout.astro';
+import LandingContent from '../components/LandingContent.astro';
+import { getSiteConfig } from '../lib/siteConfig';
+import siteData from '../../data.json';
+
+const postsDestacados = (siteData.posts || []).slice(0, 3);
+const siteConfig = await getSiteConfig();
+---
+
+<Layout 
+  title="Equipo | Luisa Cofrades Psicología"
+  description="Conoce al equipo de psicólogas sanitarias del centro de Luisa Cofrades en Salamanca. Atención especializada para adultos, infancia, adolescencia y familias."
+  canonical="https://luisacofrades.com/equipo"
+>
+  <LandingContent 
+    siteConfig={siteConfig} 
+    postsDestacados={postsDestacados} 
+    targetSection="equipo" 
+  />
+</Layout>

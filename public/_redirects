@@ -1,25 +1,16 @@
 # Redirecciones de Activos y Medios
 /wp-content/uploads/*  /assets/:splat  301
 
-# Redirecciones de Secciones Principales y Anclajes (Sitelinks Technical SEO)
-/sobre-mi/*          /#sobre-mi         301
-/sobre-mi/           /#sobre-mi         301
-/sobre-mi            /#sobre-mi         301
-/equipo/*            /#equipo           301
-/equipo/             /#equipo           301
-/equipo              /#equipo           301
-/el-equipo/*         /#equipo           301
-/el-equipo/          /#equipo           301
-/el-equipo           /#equipo           301
-/nuestro-espacio/*   /#nuestro-espacio  301
-/nuestro-espacio/    /#nuestro-espacio  301
-/nuestro-espacio     /#nuestro-espacio  301
-/espacio/*           /#nuestro-espacio  301
-/espacio/            /#nuestro-espacio  301
-/espacio             /#nuestro-espacio  301
-/sedes/*             /#nuestro-espacio  301
-/sedes/              /#nuestro-espacio  301
-/sedes               /#nuestro-espacio  301
+# Redirecciones de Secciones y Aliases Antiguos (Sitelinks Technical SEO)
+/el-equipo/*         /equipo            301
+/el-equipo/          /equipo            301
+/el-equipo           /equipo            301
+/espacio/*           /nuestro-espacio   301
+/espacio/            /nuestro-espacio   301
+/espacio             /nuestro-espacio   301
+/sedes/*             /nuestro-espacio   301
+/sedes/              /nuestro-espacio   301
+/sedes               /nuestro-espacio   301
 /tarifas/*           /#tarifas          301
 /tarifas/            /#tarifas          301
 /tarifas             /#tarifas          301

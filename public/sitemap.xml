@@ -3,9 +3,29 @@
   <!-- Portada / Landing Principal -->
   <url>
     <loc>https://luisacofrades.com/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  </url>
+
+  <!-- Secciones Principales Canónicas (Sitelinks) -->
+  <url>
+    <loc>https://luisacofrades.com/sobre-mi</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://luisacofrades.com/equipo</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://luisacofrades.com/nuestro-espacio</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
   </url>
 
   <!-- Página Sobre Luisa Cofrades -->

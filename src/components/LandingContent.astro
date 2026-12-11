@@ -1,0 +1,1169 @@
+---
+import HeroSection from "./HeroSection.astro";
+import ServicesGrid from "./ServicesGrid.astro";
+import TherapyExplorer from "./TherapyExplorer";
+import InteractiveTriage from "./InteractiveTriage";
+import FaqSection from "./FaqSection.astro";
+import Footer from "./Footer.astro";
+import AmbientBanner from "./AmbientBanner";
+import type { SiteConfig } from "../lib/siteConfig";
+import { 
+  Award, 
+  CheckCircle2, 
+  Phone, 
+  Mail, 
+  MapPin, 
+  Calendar, 
+  HeartHandshake, 
+  BookOpen, 
+  ArrowRight, 
+  ExternalLink, 
+  MessageCircle, 
+  FileText, 
+  Download, 
+  Sparkles, 
+  Clock, 
+  CreditCard, 
+  ClipboardList, 
+  Play, 
+  ShieldCheck,
+  Users,
+  GraduationCap,
+  Newspaper,
+  Globe
+} from "lucide-react";
+
+interface Props {
+  siteConfig: SiteConfig;
+  postsDestacados: any[];
+  targetSection?: "sobre-mi" | "equipo" | "nuestro-espacio";
+}
+
+const { siteConfig, postsDestacados, targetSection } = Astro.props;
+---
+
+  <!-- Aviso Importante (Banner Superior en Portada si está activo) -->
+  {siteConfig.banner?.active && siteConfig.banner?.message && (
+    <aside aria-label="Aviso importante" class="bg-gradient-to-r from-amber-500/15 via-amber-400/25 to-amber-500/15 border-b border-amber-300 py-3 px-4 text-center text-xs sm:text-sm font-medium text-brand-graphite flex flex-wrap items-center justify-center gap-2 relative z-30">
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500 text-white text-[11px] font-bold uppercase tracking-wider">
+        Aviso
+      </span>
+      <span>{siteConfig.banner.message}</span>
+      {siteConfig.banner.linkUrl && (
+        <a 
+          href={siteConfig.banner.linkUrl} 
+          class="inline-flex items-center gap-1 underline font-semibold text-brand-graphite hover:text-brand-aqua-dark ml-1 transition-colors"
+        >
+          <span>{siteConfig.banner.linkText || 'Más información'}</span>
+          <ArrowRight class="w-3.5 h-3.5 inline" />
+        </a>
+      )}
+    </aside>
+  )}
+
+  <!-- Hero Section con Framer Motion, imagen configurable y propuesta de valor -->
+  <HeroSection 
+    {...siteConfig.hero}
+    imageUrl={siteConfig.images?.hero}
+  />
+
+  <!-- Sección Sobre Mí: Biografía y Dirección de Luisa Cofrades -->
+  <section id="sobre-mi" class="py-20 sm:py-24 lg:py-28 bg-[#f8fbfa] border-b border-gray-100/80 scroll-mt-20">
+    <!-- Anclas para compatibilidad de navegación interna -->
+    <div id="el-centro" class="scroll-mt-20"></div>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Cabecera de la Sección Sobre Mí -->
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-aqua/10 text-brand-aqua text-xs font-semibold uppercase tracking-wider border border-brand-aqua/20">
+          <Award class="w-4 h-4 text-brand-aqua" />
+          <span>Dirección Clínica & Fundadora</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-light text-brand-graphite tracking-tight leading-tight">
+          {siteConfig.about?.title || 'Sobre'} <span class="font-semibold text-brand-aqua">{siteConfig.about?.titleHighlight || 'mí'}</span>
+        </h2>
+        <p class="text-brand-graphite/75 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
+          {siteConfig.about?.subtitle || 'Acompañamiento clínico integral con una mirada sistémica, humanista e integrativa, rigor científico y calidez humana en cada proceso terapéutico.'}
+        </p>
+      </div>
+
+      <!-- Estructura Jerárquica Asimétrica: Bloque Principal (Luisa) y Bloque Secundario (Colaboradora) -->
+      <div class="mb-20 lg:mb-24">
+        
+        <!-- BLOQUE PRINCIPAL (Luisa Cofrades: Fundadora y Directora) -->
+        <article class="w-full flex flex-col lg:flex-row gap-8 lg:gap-12 bg-white p-8 md:p-12 rounded-[2.5rem] shadow-xl border border-gray-100 items-center lg:items-stretch">
+          
+          <!-- Foto de Luisa con recorte retrato premium (tamaño equilibrado) -->
+          <div class="w-full lg:w-[32%] xl:w-[28%] shrink-0 flex items-center justify-center">
+            <img 
+              src={siteConfig.images?.luisaProfile || siteConfig.about?.luisaPhoto || "/assets/media/luisa_sinperro.jpeg"} 
+              alt={`${siteConfig.about?.luisaName || 'Luisa Cofrades Pacheco'} - Directora Clínica y Fundadora`} 
+              width="600" 
+              height="750" 
+              loading="lazy" 
+              decoding="async" 
+              class="w-full aspect-[4/5] max-h-[420px] object-cover object-top rounded-3xl shadow-lg"
+            />
+          </div>
+
+          <!-- Bloque de texto con jerarquía directiva potente -->
+          <div class="flex-1 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div>
+                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-aqua/10 text-brand-aqua text-xs sm:text-sm font-bold uppercase tracking-wider border border-brand-aqua/20 mb-3">
+                  <Award class="w-4 h-4 text-brand-aqua" />
+                  <span>DIRECCIÓN CLÍNICA & FUNDADORA</span>
+                </span>
+                <h3 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-graphite tracking-tight mb-1">
+                  {siteConfig.about?.luisaName || 'Luisa Cofrades Pacheco'}
+                </h3>
+                <p class="text-brand-aqua font-semibold text-base sm:text-lg mb-1.5">
+                  {siteConfig.about?.luisaRole || 'Especialista EuroPsy en Psicoterapia · Psicóloga Sanitaria Colegiada N.º BI05747 (COP)'}
+                </p>
+                <p class="text-xs sm:text-sm text-brand-graphite/70 font-medium mb-4 flex items-center gap-1.5">
+                  <ShieldCheck class="w-4 h-4 text-brand-aqua shrink-0" />
+                  <span>{siteConfig.about?.luisaRegNotice || 'Centro Sanitario Reconocido Junta de Castilla y León · N.º 37-C22-0544'}</span>
+                </p>
+              </div>
+
+              <!-- Biografía en tono gris suave -->
+              <div class="space-y-4 text-sm sm:text-base leading-relaxed text-brand-graphite/85 text-justify sm:text-left">
+                <p>
+                  {siteConfig.about?.luisaBio1 || 'Entiendo la psicoterapia como un encuentro profundamente humano y seguro. Un lugar de calma y confidencialidad donde detener el ritmo acelerado del día a día, respirar y ser escuchado con respeto, sin juicios ni etiquetas.'}
+                </p>
+                <p>
+                  {siteConfig.about?.luisaBio2 || 'Desarrollo mi intervención clínica desde una mirada sistémica, humanista e integrativa, aunando el rigor neurofisiológico de la Terapia EMDR con el cuidado del vínculo terapéutico. Pionera en Salamanca en la aplicación de la Caja de Arena (Sand Play) para niños y adultos con trauma complejo.'}
+                </p>
+              </div>
+
+              <!-- Acreditaciones en cápsulas -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-2 text-xs sm:text-sm font-medium text-brand-graphite">
+                {(siteConfig.about?.luisaBadges || [
+                  'Colegiada N.º BI05747 (COP)',
+                  'Reg. Sanitario CyL: 37-C22-0544',
+                  'Especialista EuroPsy',
+                  'Asociación EMDR España',
+                  'Docente colaboradora Máster USAL'
+                ]).map((badge, bIdx) => (
+                  <div class={`flex items-center gap-2 p-2.5 rounded-xl bg-gray-50 border border-gray-100 ${bIdx === 4 ? 'sm:col-span-2 lg:col-span-2' : ''}`}>
+                    <CheckCircle2 class="w-4 h-4 text-brand-aqua shrink-0" />
+                    <span>{badge}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <!-- Botón de Cita con Luisa y Conóceme más -->
+            <div class="pt-6 border-t border-gray-100 flex flex-col sm:flex-row items-center gap-4">
+              <a 
+                href="#contacto" 
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-brand-aqua hover:bg-brand-aqua-hover text-white font-semibold text-sm transition-all shadow-md hover:shadow-card-hover"
+              >
+                <Calendar class="w-4 h-4" />
+                <span>Concertar cita</span>
+              </a>
+
+              <a 
+                href="/luisa-cofrades" 
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl border border-brand-aqua/80 text-brand-aqua hover:bg-brand-aqua/5 font-semibold text-sm transition-all group"
+              >
+                <span>Conóceme más</span>
+                <ArrowRight class="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- SECCIÓN EQUIPO: Colaboradoras del centro -->
+        <div id="equipo" class="mt-28 md:mt-36 pt-12 border-t border-gray-200/70 scroll-mt-24">
+          <div id="el-equipo" class="scroll-mt-24"></div>
+          
+          <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-aqua/10 text-brand-aqua text-xs font-semibold uppercase tracking-wider border border-brand-aqua/20">
+              <Users class="w-4 h-4 text-brand-aqua" />
+              <span>Psicología para Vivir</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-light text-brand-graphite tracking-tight">
+              Equipo
+            </h2>
+            <p class="text-brand-graphite/70 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
+              Psicólogas sanitarias colegiadas que colaboran en el centro, compartiendo nuestro compromiso ético, cercanía y rigor científico.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            {(siteConfig.team || []).map((member) => (
+              <article class="bg-gray-50/70 p-6 md:p-8 rounded-2xl border border-gray-100 flex flex-col md:flex-row gap-6 items-center md:items-start shadow-xs hover:border-gray-200 transition-colors">
+                <img 
+                  src={member.photoUrl} 
+                  alt={`${member.name} - ${member.role}`} 
+                  width="200" 
+                  height="200" 
+                  loading="lazy" 
+                  decoding="async" 
+                  class="w-32 h-32 md:w-40 md:h-40 rounded-full object-cover shrink-0 shadow-md border-2 border-white"
+                />
+
+                <div class="flex-1 space-y-3 text-center md:text-left">
+                  <div>
+                    <span class="text-xs uppercase tracking-wider text-gray-400 font-semibold block mb-0.5">Equipo Clínico Colaborador</span>
+                    <h4 class="text-xl font-bold text-brand-graphite">
+                      {member.name}
+                    </h4>
+                    <p class="text-xs sm:text-sm text-brand-aqua font-medium">
+                      {member.role}{member.collegiateNumber && !member.role.includes(member.collegiateNumber) ? ` · N.º Col. ${member.collegiateNumber}` : ''}
+                    </p>
+                  </div>
+
+                  <p class="text-xs sm:text-sm text-gray-600 leading-relaxed text-justify md:text-left">
+                    {member.bio}
+                  </p>
+
+                  {member.tags && member.tags.length > 0 && (
+                    <div class="pt-1 flex flex-wrap items-center justify-center md:justify-start gap-2 text-xs text-gray-500">
+                      {member.tags.map((tag) => (
+                        <span class="px-2.5 py-1 rounded-lg bg-white border border-gray-200">{tag}</span>
+                      ))}
+                    </div>
+                  )}
+
+                  <div class="pt-2">
+                    <a 
+                      href={member.citaLink || "#contacto"} 
+                      class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-aqua hover:text-brand-aqua-dark transition-colors"
+                    >
+                      <Calendar class="w-3.5 h-3.5" />
+                      <span>Concertar cita</span>
+                    </a>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Cabecera complementaria del Centro y sus Áreas -->
+      <div class="text-center max-w-3xl mx-auto mb-12 space-y-3 pt-6 border-t border-gray-100">
+        <span class="text-xs uppercase tracking-wider text-brand-aqua font-semibold">{siteConfig.about?.centroBadge || 'El Centro · Psicología para Vivir'}</span>
+        <h3 class="text-2xl sm:text-3xl font-light text-brand-graphite tracking-tight">
+          {siteConfig.about?.centroTitle || 'Un espacio seguro de calma, rigor y crecimiento'}
+        </h3>
+        <p class="text-brand-graphite/70 text-sm sm:text-base leading-relaxed">
+          {siteConfig.about?.centroSubtitle || 'Equipo especializado en trauma y experiencias adversas con consulta presencial en Salamanca y atención terapéutica online.'}
+        </p>
+      </div>
+
+      <!-- Maquetación en Tres Bloques Limpios (Tarjetas Clínicas) -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- Bloque 1: ¿Quiénes Somos? y Espacio Terapéutico -->
+        <div class="bg-white rounded-3xl p-8 sm:p-9 border border-gray-100 shadow-sm hover:shadow-card-hover transition-all duration-300 flex flex-col justify-between">
+          <div class="space-y-5">
+            <div class="w-12 h-12 rounded-2xl bg-brand-aqua/10 text-brand-aqua flex items-center justify-center">
+              <HeartHandshake class="w-6 h-6" />
+            </div>
+
+            <div>
+              <span class="text-xs uppercase tracking-wider text-brand-aqua font-semibold">Espacio Terapéutico</span>
+              <h4 class="text-xl sm:text-2xl font-semibold text-brand-graphite mt-1">
+                {siteConfig.about?.quienesSomosTitle || '¿Quiénes Somos? y Espacio Terapéutico'}
+              </h4>
+            </div>
+
+            <p class="text-sm sm:text-base text-brand-graphite leading-relaxed text-justify sm:text-left">
+              {siteConfig.about?.quienesSomosText || 'Psicología para vivir es un espacio seguro, diseñado para que te sientas en calma desde el primer momento. Somos un equipo especializado en trauma y experiencias adversas, liderado por Luisa Cofrades. Integramos diferentes corrientes para ofrecerte un tratamiento a medida, siempre desde el rigor científico y la calidez humana.'}
+            </p>
+          </div>
+
+          <div class="mt-8 pt-6 border-t border-gray-200/60">
+            <div class="flex items-center gap-2 text-xs font-medium text-brand-aqua">
+              <CheckCircle2 class="w-4 h-4 text-brand-aqua shrink-0" />
+              <span>Colegiada N.º BI05747 · Especialista EuroPsy</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bloque 2: Formación y Educación -->
+        <div class="bg-white rounded-3xl p-8 sm:p-9 border border-gray-100 shadow-sm hover:shadow-card-hover transition-all duration-300 flex flex-col justify-between">
+          <div class="space-y-5">
+            <div class="w-12 h-12 rounded-2xl bg-accent-violet/15 text-[#7C3AED] flex items-center justify-center">
+              <BookOpen class="w-6 h-6" />
+            </div>
+
+            <div>
+              <span class="text-xs uppercase tracking-wider text-[#7C3AED] font-semibold">Grupos y Empresas</span>
+              <h4 class="text-xl sm:text-2xl font-semibold text-brand-graphite mt-1">
+                {siteConfig.about?.formacionTitle || 'Formación y Educación'}
+              </h4>
+            </div>
+
+            <p class="text-sm sm:text-base text-brand-graphite leading-relaxed text-justify sm:text-left">
+              {siteConfig.about?.formacionText || 'Impartimos formación especializada para grupos y empresas en áreas clave como buenos hábitos, resolución de conflictos, motivación, prevención de adicciones, escuela de padres y comunicación. Adaptamos nuestros talleres para aportar herramientas prácticas y transformadoras.'}
+            </p>
+          </div>
+
+          <div class="mt-8 pt-6 border-t border-gray-200/60">
+            <div class="flex items-center gap-2 text-xs font-medium text-brand-aqua">
+              <CheckCircle2 class="w-4 h-4 text-brand-aqua shrink-0" />
+              <span>Docente colaboradora Máster USAL</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bloque 3: Supervisión Clínica -->
+        <div class="bg-white rounded-3xl p-8 sm:p-9 border border-gray-100 shadow-sm hover:shadow-card-hover transition-all duration-300 flex flex-col justify-between">
+          <div class="space-y-5">
+            <div class="w-12 h-12 rounded-2xl bg-accent-sky/20 text-[#0284C7] flex items-center justify-center">
+              <Award class="w-6 h-6" />
+            </div>
+
+            <div>
+              <span class="text-xs uppercase tracking-wider text-[#0284C7] font-semibold">Para Psicólogos</span>
+              <h4 class="text-xl sm:text-2xl font-semibold text-brand-graphite mt-1">
+                {siteConfig.about?.supervisionTitle || 'Supervisión Clínica'}
+              </h4>
+            </div>
+
+            <p class="text-sm sm:text-base text-brand-graphite leading-relaxed text-justify sm:text-left">
+              {siteConfig.about?.supervisionText || 'Ofrecemos espacios de supervisión para otros profesionales de la psicología. Un acompañamiento clínico riguroso para analizar casos, resolver bloqueos terapéuticos y seguir creciendo en la práctica profesional con la mirada puesta en el abordaje del trauma.'}
+            </p>
+          </div>
+
+          <div class="mt-8 pt-6 border-t border-gray-200/60">
+            <div class="flex items-center gap-2 text-xs font-medium text-brand-aqua">
+              <CheckCircle2 class="w-4 h-4 text-brand-aqua shrink-0" />
+              <span>Especialista Asociación EMDR España</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Pasos para pedir cita y Cuestionario Previo (Accesibilidad UX Inmediata) -->
+  <section id="pedir-cita" class="py-16 sm:py-20 bg-gradient-to-b from-gray-50 to-white border-b border-gray-100 scroll-mt-20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="bg-white rounded-3xl p-8 sm:p-10 border border-gray-100 shadow-xl shadow-brand-aqua/5 space-y-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-100 pb-6">
+          <div class="flex items-center gap-3 text-brand-aqua">
+            <div class="w-11 h-11 rounded-2xl bg-brand-aqua/10 flex items-center justify-center shrink-0">
+              <ClipboardList class="w-6 h-6 text-brand-aqua" />
+            </div>
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-brand-aqua">Proceso de Acogida</span>
+              <h2 class="text-2xl sm:text-3xl font-light text-brand-graphite">
+                Pasos para <span class="font-semibold text-brand-aqua">pedir cita</span>
+              </h2>
+            </div>
+          </div>
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-800 text-xs font-semibold border border-emerald-100">
+            <CheckCircle2 class="w-3.5 h-3.5 text-emerald-600" />
+            <span>Atención Presencial en Salamanca y Online</span>
+          </div>
+        </div>
+
+        <p class="text-sm sm:text-base text-brand-graphite leading-relaxed">
+          {siteConfig.bookingSteps?.description || (
+            <>La consulta presencial se ubica en la <strong>Calle del Prior, número 5-7, 1º B (Salamanca)</strong>. Las sesiones tienen una duración de 50 minutos ({siteConfig.tarifs?.individual || '75 €'}). En la primera sesión se evalúa el caso clínico y se establecen los objetivos terapéuticos.</>
+          )}
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+          <!-- Paso 1 Obligatorio: Rellenar cuestionario previo -->
+          <div class="bg-gray-50 rounded-2xl p-6 border border-gray-200/80 flex flex-col justify-between space-y-4 hover:border-brand-aqua/50 transition-colors">
+            <div class="space-y-3">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-aqua/10 text-brand-aqua text-xs font-bold uppercase tracking-wider">
+                <span>Paso 1 · Imprescindible</span>
+              </div>
+              <h3 class="text-lg font-semibold text-brand-graphite">
+                Rellenar cuestionario previo
+              </h3>
+              <p class="text-xs sm:text-sm text-brand-graphite/80 leading-relaxed">
+                Antes de iniciar el proceso, te invitamos a completar este formulario confidencial de acogida.
+              </p>
+              <div class="p-3.5 rounded-xl bg-white border border-gray-200 text-xs text-brand-graphite/85 italic">
+                “Para agilizar temas de facturación y aprovechar al máximo el tiempo de sesión.”
+              </div>
+            </div>
+
+            <div class="pt-2">
+              <a 
+                href="https://docs.google.com/forms/d/e/1FAIpQLSchCicLOpw2Lt_aJ6FGr4VvUC5wAxPSjW_PoVJtpWAE_4jkMg/viewform" 
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 w-full px-5 py-3.5 rounded-xl bg-brand-aqua hover:bg-brand-aqua-hover text-white font-semibold text-xs sm:text-sm shadow-sm hover:shadow-card-hover transition-all"
+              >
+                <ClipboardList class="w-4 h-4" />
+                <span>Rellenar cuestionario previo</span>
+                <ExternalLink class="w-3.5 h-3.5 text-white/80" />
+              </a>
+            </div>
+          </div>
+
+          <!-- Paso 2 Obligatorio: Disponibilidad horaria -->
+          <div class="bg-gray-50 rounded-2xl p-6 border border-gray-200/80 flex flex-col justify-between space-y-4 hover:border-brand-aqua/50 transition-colors">
+            <div class="space-y-3">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-aqua/10 text-brand-aqua text-xs font-bold uppercase tracking-wider">
+                <span>Paso 2 · Asignación</span>
+              </div>
+              <h3 class="text-lg font-semibold text-brand-graphite">
+                Disponibilidad horaria
+              </h3>
+              <!-- Recuadro de aviso con el texto literal solicitado -->
+              <div class="p-4 rounded-xl bg-brand-aqua/10 border border-brand-aqua/20 text-xs sm:text-sm text-brand-graphite leading-relaxed">
+                <p class="font-semibold text-brand-aqua mb-1">Aviso de asignación y disponibilidad:</p>
+                <p class="font-medium">
+                  Indica si tu disponibilidad es de mañanas, tardes o flexible. En función de esto y tu motivo de consulta se te asignará el profesional que mejor pueda responder a tu demanda.
+                </p>
+              </div>
+              <p class="text-xs text-brand-graphite/70">
+                Así podremos coordinar tu sesión con Luisa Cofrades o con Mari Paz Palau Urbón según la especialidad requerida y la compatibilidad de horarios.
+              </p>
+            </div>
+
+            <div class="pt-2">
+              <a 
+                href="#contacto" 
+                class="inline-flex items-center justify-center gap-2 w-full px-5 py-3.5 rounded-xl bg-white hover:bg-gray-100 text-brand-graphite border border-gray-200 font-medium text-xs sm:text-sm transition-colors shadow-xs"
+              >
+                <Calendar class="w-4 h-4 text-brand-aqua" />
+                <span>Indicar disponibilidad en el contacto</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Grid de Dificultades Emocionales: ¿Cuidamos juntos de tu salud mental? -->
+  <section class="py-20 sm:py-24 lg:py-28 bg-white border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="text-xs uppercase tracking-widest text-brand-aqua font-semibold">Orientación Personalizada</span>
+        <h2 class="text-3xl sm:text-4xl font-light text-brand-graphite tracking-tight mt-2">
+          ¿Cuidamos juntos de <span class="font-semibold text-brand-aqua">tu salud mental?</span>
+        </h2>
+        <p class="mt-3 text-brand-graphite/70 text-sm sm:text-base leading-relaxed">
+          Identifica la dificultad que estás experimentando para conocer nuestro enfoque de acompañamiento psicoterapéutico:
+        </p>
+      </div>
+
+      <TherapyExplorer client:visible />
+    </div>
+  </section>
+
+  <!-- Sección de EMDR: Evidencia Científica, Vídeo Dra. Anabel González y Guía PDF -->
+  <section id="emdr" class="py-20 sm:py-24 lg:py-28 bg-white border-b border-gray-100 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-aqua/10 text-brand-aqua text-xs font-semibold uppercase tracking-wider border border-brand-aqua/20">
+          <ShieldCheck class="w-4 h-4 text-brand-aqua" />
+          <span>Especialidad Acreditada · Asociación EMDR España</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-light text-brand-graphite tracking-tight">
+          Terapia <span class="font-semibold text-brand-aqua">EMDR</span>
+        </h2>
+        <p class="text-base sm:text-lg font-medium text-brand-graphite/90">
+          Evidencia Científica y Sanación del Trauma
+        </p>
+        <p class="text-brand-graphite/70 text-sm sm:text-base leading-relaxed">
+          EMDR (Desensibilización y Reprocesamiento por Movimientos Oculares) es un modelo psicoterapéutico neurofisiológico avalado por la Organización Mundial de la Salud (OMS) y las guías clínicas internacionales de mayor prestigio.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- Vídeo Responsivo de YouTube (Dra. Anabel González) -->
+        <div class="lg:col-span-7">
+          <div class="bg-gray-50 rounded-3xl p-4 sm:p-5 border border-gray-100 shadow-sm">
+            <div class="relative w-full aspect-video rounded-2xl overflow-hidden shadow-sm bg-gray-900 border border-gray-200">
+              <iframe
+                class="w-full h-full absolute inset-0"
+                src="https://www.youtube-nocookie.com/embed/GjRkylYH31I"
+                title="Evidencia científica de la terapia EMDR - Dra. Anabel González"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+                loading="lazy"
+              ></iframe>
+            </div>
+
+            <div class="pt-3.5 px-2 flex items-center justify-between text-xs text-brand-graphite/70">
+              <span class="flex items-center gap-1.5 font-medium text-brand-aqua">
+                <Play class="w-3.5 h-3.5 text-brand-aqua" />
+                <span>Vídeo explicativo: Evidencia científica de EMDR</span>
+              </span>
+              <span>Dra. Anabel González</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Explicación Clínica y Descarga de la Guía Oficial -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="p-6 sm:p-7 rounded-3xl bg-gray-50 border border-gray-100 shadow-sm space-y-4">
+            <h3 class="text-xl font-semibold text-brand-graphite">
+              ¿Cómo actúa EMDR en tu cerebro?
+            </h3>
+            <p class="text-sm text-brand-graphite/70 leading-relaxed">
+              Cuando vivimos una experiencia dolorosa o traumática, el recuerdo puede quedar congelado en el sistema nervioso con las mismas sensaciones, imágenes y angustia que en el momento original. 
+            </p>
+            <p class="text-sm text-brand-graphite/70 leading-relaxed">
+              Mediante la estimulación bilateral (movimientos oculares o estimulación auditiva/táctil), reactivamos el mecanismo natural de procesamiento adaptativo de la información del cerebro, desactivando la carga emocional dolorosa sin necesidad de revivir el sufrimiento.
+            </p>
+
+            <div class="pt-2 border-t border-gray-200/60 space-y-2 text-xs text-brand-graphite font-medium">
+              <div class="flex items-center gap-2">
+                <CheckCircle2 class="w-4 h-4 text-brand-aqua" />
+                <span>Adultos, adolescentes e infanto-juvenil (Caja de Arena)</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <CheckCircle2 class="w-4 h-4 text-brand-aqua" />
+                <span>Eficaz en trauma simple, complejo, duelos y fobias</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Botón de Descarga del PDF Oficial -->
+          <div class="bg-gradient-to-r from-brand-aqua-dark to-brand-aqua rounded-3xl p-6 text-white shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="space-y-1 text-left">
+              <p class="text-xs uppercase tracking-wider text-white/90 font-semibold flex items-center gap-1.5">
+                <FileText class="w-3.5 h-3.5" />
+                <span>Documento Divulgativo Oficial</span>
+              </p>
+              <h4 class="text-base font-medium text-white">
+                Guía EMDR para pacientes (PDF)
+              </h4>
+            </div>
+
+            <a 
+              href="/assets/documentos/quecc81-es-emdr.pdf" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-gray-50 text-brand-aqua font-semibold text-xs sm:text-sm transition-all duration-200 shadow-sm shrink-0 group"
+            >
+              <Download class="w-4 h-4 text-brand-aqua group-hover:scale-110 transition-transform" />
+              <span>Descargar Guía EMDR</span>
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Grid de Terapias y Servicios Completo -->
+  <ServicesGrid servicios={siteConfig.servicios} />
+
+  <!-- Banner de Ambiente 1: Imagen de respiro y calma antes de Tarifas (Framer Motion scroll fade-in) -->
+  <AmbientBanner 
+    client:visible
+    imageUrl={siteConfig.images?.banner || "/assets/media/Luisa_Banner.jpeg"} 
+    alt="Ambiente acogedor, luz suave y calma" 
+    badgeText="Espacio para tu Bienestar"
+    quote="Darte un tiempo para ti no es un lujo, es el primer paso para volver a habitar tu vida con serenidad."
+    subtitle="Atención cuidada, personalizada y sin prisas en un clima de confianza mutua."
+    icon="sparkles"
+  />
+
+  <!-- Sección de Tarifas y Cuestionario Previo de la Clienta -->
+  <section id="tarifas" class="py-20 sm:py-24 lg:py-28 bg-gray-50 border-b border-gray-100 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+        <span class="text-xs uppercase tracking-widest text-brand-aqua font-semibold">{siteConfig.tarifas?.badge || 'Claridad y Transparencia'}</span>
+        <h2 class="text-3xl sm:text-4xl font-light text-brand-graphite tracking-tight">
+          {siteConfig.tarifas?.title || 'Tarifas y'} <span class="font-semibold text-brand-aqua">{siteConfig.tarifas?.titleHighlight || 'Honorarios de Consulta'}</span>
+        </h2>
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-aqua/10 text-brand-aqua text-sm font-semibold border border-brand-aqua/20">
+          <Clock class="w-4 h-4 text-brand-aqua" />
+          <span>{siteConfig.tarifas?.durationNotice || 'Todas las sesiones duran 50 minutos'}</span>
+        </div>
+        <p class="text-brand-graphite/70 text-sm sm:text-base leading-relaxed">
+          {siteConfig.tarifas?.subtitle || 'Precios claros para cada modalidad de acompañamiento, sin cuotas ocultas ni compromisos de permanencia.'}
+        </p>
+      </div>
+
+      <!-- Grid de Tarifas Dinámico -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 max-w-6xl mx-auto mb-14">
+        {(siteConfig.tarifas?.items || []).map((t) => {
+          const isHighlight = t.highlight;
+          const description = t.description || (t as any).desc || '';
+          return (
+            <div class={`bg-white rounded-3xl p-7 sm:p-8 ${isHighlight ? 'border-2 border-brand-aqua shadow-card-hover relative' : 'border border-gray-200 shadow-sm hover:shadow-card-hover'} transition-all flex flex-col justify-between`}>
+              {isHighlight && (
+                <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-0.5 rounded-full bg-brand-aqua text-white text-[11px] font-semibold uppercase tracking-wider shadow-sm">
+                  Especializada
+                </div>
+              )}
+
+              <div>
+                <div class="w-12 h-12 rounded-2xl bg-brand-aqua/10 text-brand-aqua flex items-center justify-center mb-5">
+                  {t.id === 'pareja' ? (
+                    <HeartHandshake class="w-6 h-6" />
+                  ) : t.id === 'isabel' ? (
+                    <Sparkles class="w-6 h-6 text-[#0284C7]" />
+                  ) : (t.id === 'ninos' || t.name.toLowerCase().includes('niño')) ? (
+                    <Sparkles class="w-6 h-6 text-brand-aqua" />
+                  ) : t.id === 'ingles' ? (
+                    <Globe class="w-6 h-6 text-indigo-600" />
+                  ) : t.id === 'supervision' ? (
+                    <Award class="w-6 h-6 text-amber-600" />
+                  ) : t.id === 'ninos' || t.name.toLowerCase().includes('niñ') ? (
+                    <Sparkles class="w-6 h-6 text-teal-600" />
+                  ) : (
+                    <CreditCard class="w-6 h-6" />
+                  )}
+                </div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-brand-aqua">{t.tag}</span>
+                <h3 class="text-xl sm:text-2xl font-semibold text-brand-graphite mt-1 mb-2">{t.name}</h3>
+                {description && (
+                  <p class="text-xs text-brand-graphite/70 leading-relaxed mb-5">
+                    {description}
+                  </p>
+                )}
+
+                <div class="flex items-baseline gap-2 mb-5">
+                  <span class="text-3xl sm:text-4xl font-bold text-brand-graphite">{t.price}</span>
+                  <span class="text-xs text-brand-graphite/60">/ sesión</span>
+                </div>
+
+                <div class="space-y-2 text-xs text-brand-graphite border-t border-gray-100 pt-4">
+                  <div class="flex items-center gap-2">
+                    <Clock class="w-4 h-4 text-brand-aqua shrink-0" />
+                    <span>Duración de {t.duration}</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <CheckCircle2 class="w-4 h-4 text-brand-aqua shrink-0" />
+                    <span>{t.modality}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-6 pt-3">
+                <a 
+                  href="#contacto" 
+                  class="w-full inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-brand-aqua hover:bg-brand-aqua-hover text-white font-medium text-xs sm:text-sm transition-colors shadow-sm"
+                >
+                  Pedir cita {t.name.toLowerCase().includes('pareja') ? 'de pareja' : t.name.toLowerCase().includes('isabel') ? 'con Isabel' : t.name.toLowerCase().includes('inglés') ? 'en inglés' : t.name.toLowerCase().includes('supervisión') ? 'supervisión' : t.name.toLowerCase().includes('niñ') ? 'infanto-juvenil' : 'individual'}
+                </a>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <!-- Bloque de Políticas: Política de Cancelaciones -->
+      <div class="mt-16 pt-12 border-t border-gray-200/80 max-w-4xl mx-auto">
+        <div class="text-center max-w-xl mx-auto mb-10 space-y-2">
+          <span class="text-xs uppercase tracking-widest text-brand-aqua font-semibold">Garantías y Normativa</span>
+          <h3 class="text-2xl sm:text-3xl font-light text-brand-graphite tracking-tight">
+            Política de <span class="font-semibold text-brand-aqua">Cancelaciones</span>
+          </h3>
+          <p class="text-xs sm:text-sm text-brand-graphite/70 leading-relaxed">
+            Información importante sobre la gestión y reserva de tus citas.
+          </p>
+        </div>
+
+        <div class="max-w-2xl mx-auto">
+          <!-- Bloque: Política de cancelaciones -->
+          <div class="bg-white rounded-3xl p-7 sm:p-8 border border-gray-200/80 shadow-xs hover:shadow-card-hover transition-all flex flex-col justify-between">
+            <div>
+              <div class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mb-5 border border-amber-100">
+                <Clock class="w-5 h-5 text-amber-600" />
+              </div>
+              <h4 class="text-xl font-semibold text-brand-graphite mb-3">
+                Política de cancelaciones
+              </h4>
+              <p class="text-xs sm:text-sm text-brand-graphite/80 leading-relaxed text-justify sm:text-left">
+                {siteConfig.citaYContacto?.cancellationPolicy || 'Si no puedes asistir a tu cita, te pedimos que nos avises con al menos 24 horas de antelación. Las cancelaciones realizadas con menos de 24 horas de antelación deberán abonarse íntegramente, salvo situaciones excepcionales o de emergencia.'}
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-gray-100 flex items-center gap-2 text-xs text-amber-700/85 font-medium">
+              <CheckCircle2 class="w-4 h-4 text-amber-600 shrink-0" />
+              <span>Aviso previo con un mínimo de 24 horas</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Sección Nuestro Espacio: Galería de Acuarelas y Ubicación en Salamanca Centro -->
+  <section id="nuestro-espacio" class="py-20 sm:py-24 lg:py-28 bg-white border-b border-gray-100 scroll-mt-24 relative">
+    <div id="espacio" class="scroll-mt-24"></div>
+    <div id="sedes" class="absolute -top-24 left-0 pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+        <span class="text-xs uppercase tracking-widest text-brand-aqua font-semibold">Dónde Encontrarme</span>
+        <h2 class="text-3xl sm:text-4xl font-light text-brand-graphite tracking-tight">
+          Nuestro <span class="font-semibold text-brand-aqua">espacio</span>
+        </h2>
+        <p class="text-brand-graphite/70 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
+          Un entorno de calma en pleno centro de Salamanca, cuidado en cada detalle para inspirar serenidad, intimidad y seguridad desde el instante en que cruzas la puerta.
+        </p>
+      </div>
+
+      <!-- Galería Visual Artística de la Clínica (Acuarelas) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+        
+        <!-- Acuarela 1: Espacio_art -->
+        <div class="group relative overflow-hidden rounded-2xl border border-gray-100 shadow-sm bg-gray-50">
+          <div class="aspect-[4/3] overflow-hidden">
+            <img 
+              src="/assets/media/Espacio_art.jpeg" 
+              alt="Acuarela de la consulta principal y sillones de acogida" 
+              width="600"
+              height="450"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+          <div class="p-4 bg-white border-t border-gray-100">
+            <h4 class="text-sm font-semibold text-brand-graphite">Consulta Principal</h4>
+            <p class="text-xs text-brand-graphite/60 mt-0.5">Sillones de acogida y diálogo terapéutico</p>
+          </div>
+        </div>
+
+        <!-- Acuarela 2: Espacio-2art -->
+        <div class="group relative overflow-hidden rounded-2xl border border-gray-100 shadow-sm bg-gray-50">
+          <div class="aspect-[4/3] overflow-hidden">
+            <img 
+              src="/assets/media/Espacio-2art.jpeg" 
+              alt="Acuarela del rincón de reflexión y trabajo clínico" 
+              width="600"
+              height="450"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+          <div class="p-4 bg-white border-t border-gray-100">
+            <h4 class="text-sm font-semibold text-brand-graphite">Espacio de Serenidad</h4>
+            <p class="text-xs text-brand-graphite/60 mt-0.5">Ambiente cálido pensado para la regulación somática</p>
+          </div>
+        </div>
+
+        <!-- Acuarela 3: ventana_art -->
+        <div class="group relative overflow-hidden rounded-2xl border border-gray-100 shadow-sm bg-gray-50">
+          <div class="aspect-[4/3] overflow-hidden">
+            <img 
+              src="/assets/media/ventana_art.jpeg" 
+              alt="Acuarela del ventanal y luz natural del centro" 
+              width="600"
+              height="450"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+          <div class="p-4 bg-white border-t border-gray-100">
+            <h4 class="text-sm font-semibold text-brand-graphite">Luz Natural</h4>
+            <p class="text-xs text-brand-graphite/60 mt-0.5">Vistas y luminosidad para una respiración tranquila</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Ficha de la Sede Salamanca Centro -->
+      <div class="bg-gray-50 rounded-3xl p-8 sm:p-10 border border-gray-100 shadow-sm max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+        <div class="space-y-3">
+          <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand-aqua">
+            <MapPin class="w-4 h-4" />
+            <span>Sede Presencial</span>
+          </div>
+          <h3 class="text-2xl font-semibold text-brand-graphite">Salamanca Centro</h3>
+          <p class="text-sm text-brand-graphite/80 leading-relaxed">
+            <strong>Dirección:</strong> Calle del Prior 5-7, 1º B (CP 37002, junto a la Plaza Mayor).
+          </p>
+          <p class="text-xs text-brand-graphite/60">
+            Horario: Lunes a Viernes de 09:00 a 20:00 (con cita previa concertada). También disponible en formato de videoconsulta online.
+          </p>
+        </div>
+
+        <div class="shrink-0 flex flex-col sm:flex-row md:flex-col gap-3 w-full md:w-auto">
+          <a 
+            href="https://maps.app.goo.gl/StfS44aCLH8NWewG6" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-gray-100 text-brand-graphite border border-gray-200 text-xs font-semibold transition-colors shadow-xs"
+          >
+            <span>Abrir en Google Maps</span>
+            <ExternalLink class="w-3.5 h-3.5 text-brand-aqua" />
+          </a>
+          <a 
+            href="#contacto" 
+            class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-brand-aqua hover:bg-brand-aqua-hover text-white text-xs font-semibold transition-colors shadow-sm"
+          >
+            Pedir cita en Salamanca
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Sección de Divulgación y Salud Mental: Artículos y Reel en Paralelo (Diseño Editorial) -->
+  <section class="py-20 sm:py-24 lg:py-28 bg-gray-50/50 border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Contenedor Principal: Grid Editorial 2 Columnas -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        
+        <!-- Columna Izquierda: Artículos del Blog (lg:col-span-8) -->
+        <div class="lg:col-span-8 space-y-8">
+          
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-2 border-b border-gray-200/60">
+            <div>
+              <span class="text-xs uppercase tracking-widest text-brand-aqua font-semibold">Divulgación y Salud Mental</span>
+              <h2 class="text-3xl sm:text-4xl font-light text-brand-graphite tracking-tight mt-2">
+                Últimos artículos de <span class="font-semibold text-brand-aqua">Luisa Cofrades</span>
+              </h2>
+            </div>
+
+            <a 
+              href="/blog" 
+              class="inline-flex items-center gap-2 text-sm font-semibold text-brand-aqua hover:text-brand-aqua-dark transition-colors shrink-0 group"
+            >
+              <span>Ver todos los artículos</span>
+              <ArrowRight class="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </a>
+          </div>
+
+          <!-- Cuadrícula de artículos y prensa (1 o 2 columnas) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+            
+            <!-- Tarjeta Destacada de Prensa: Entrevista en Tribuna Salamanca -->
+            <article class="bg-white rounded-3xl p-7 sm:p-8 border-2 border-brand-aqua/30 shadow-sm flex flex-col justify-between hover:shadow-card-hover hover:border-brand-aqua hover:-translate-y-1 transition-all duration-300 relative group">
+              <div>
+                <div class="flex items-center justify-between text-xs font-semibold mb-3">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
+                    <Newspaper class="w-3.5 h-3.5 text-amber-600" />
+                    <span>Prensa</span>
+                  </span>
+                  <span class="text-gray-400 font-normal">Tribuna Salamanca</span>
+                </div>
+
+                <h3 class="text-lg sm:text-xl font-semibold text-brand-graphite group-hover:text-brand-aqua transition-colors leading-snug">
+                  <a 
+                    href="https://www.tribunasalamanca.com/noticias/351664/luisa-cofrades" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                  >
+                    Entrevista en Tribuna Salamanca: Luisa Cofrades
+                  </a>
+                </h3>
+
+                <p class="mt-3 text-brand-graphite/70 text-sm leading-relaxed line-clamp-3">
+                  Presentación de su libro «Supervivencia emocional»: una obra para acercar la psicoterapia, la resolución del trauma y el cuidado del bienestar a todo el mundo.
+                </p>
+              </div>
+
+              <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between">
+                <a 
+                  href="https://www.tribunasalamanca.com/noticias/351664/luisa-cofrades" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-aqua hover:text-brand-aqua-dark transition-colors"
+                >
+                  <span>Leer entrevista completa</span>
+                  <ExternalLink class="w-3.5 h-3.5" />
+                </a>
+                <span class="text-[11px] text-gray-400">tribunasalamanca.com</span>
+              </div>
+            </article>
+
+            {postsDestacados.map((post: any) => (
+              <article class="bg-white rounded-3xl p-7 sm:p-8 border border-gray-100 shadow-sm flex flex-col justify-between hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300">
+                <div>
+                  <div class="flex items-center justify-between text-xs text-brand-aqua font-semibold mb-3">
+                    <span>{post.fecha ? new Date(post.fecha).toLocaleDateString('es-ES', { month: 'short', year: 'numeric' }) : 'Psicología'}</span>
+                    <span class="text-gray-400 font-normal">Lectura clínica</span>
+                  </div>
+                  <h3 class="text-lg sm:text-xl font-semibold text-brand-graphite hover:text-brand-aqua transition-colors leading-snug">
+                    <a href={`/blog/${post.slug}`}>
+                      {post.titulo}
+                    </a>
+                  </h3>
+                  <p class="mt-3 text-brand-graphite/70 text-sm leading-relaxed line-clamp-3">
+                    {post.resumen}
+                  </p>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between">
+                  <a 
+                    href={`/blog/${post.slug}`} 
+                    class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-aqua hover:text-brand-aqua-dark"
+                  >
+                    <span>Leer completo</span>
+                    <ArrowRight class="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+
+        </div>
+
+        <!-- Columna Derecha: Vídeo / Reel Sticky (lg:col-span-4) -->
+        <div class="lg:col-span-4 lg:sticky lg:top-32 space-y-4">
+          
+          <div class="space-y-1.5 pb-2 border-b border-gray-200/60">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-50 text-pink-700 text-xs font-semibold uppercase tracking-wider border border-pink-100">
+              <span>Instagram · @luisacofrades</span>
+            </div>
+            <h3 class="text-2xl font-light text-brand-graphite tracking-tight">
+              Píldoras y reflexiones en <span class="font-semibold text-brand-aqua">vídeo</span>
+            </h3>
+            <p class="text-xs text-brand-graphite/70 leading-relaxed">
+              Contenido divulgativo sobre gestión del trauma, apego y salud mental para tu día a día:
+            </p>
+          </div>
+
+          <!-- Contenedor del Reel de Instagram -->
+          <div class="bg-white rounded-3xl p-4 sm:p-5 border border-gray-100 shadow-sm hover:shadow-card-hover transition-all">
+            <div class="rounded-2xl overflow-hidden aspect-[9/16] bg-gray-50 border border-gray-100 shadow-xs">
+              <iframe
+                src="https://www.instagram.com/reel/C_3GyMaMovd/embed"
+                class="w-full h-full border-0"
+                scrolling="no"
+                allowtransparency="true"
+                title="Reel de Instagram de Luisa Cofrades"
+                loading="lazy"
+              ></iframe>
+            </div>
+            <div class="mt-4 pt-3 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+              <a 
+                href="https://www.instagram.com/reel/C_3GyMaMovd/" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-aqua hover:text-brand-aqua-dark transition-colors"
+              >
+                <span>Ver vídeo en Instagram</span>
+                <ExternalLink class="w-3.5 h-3.5" />
+              </a>
+              <a 
+                href="#nuestro-espacio" 
+                class="inline-flex items-center gap-1.5 text-xs font-medium text-brand-graphite/70 hover:text-brand-aqua transition-colors"
+              >
+                <span>Conoce nuestro espacio</span>
+                <ArrowRight class="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Banner de Ambiente 2: Imagen de respiro y confianza antes de Citas y Triaje (Framer Motion scroll fade-in) -->
+  <AmbientBanner 
+    client:visible
+    imageUrl={siteConfig.images?.banner2 || "https://images.unsplash.com/photo-1518241353330-0f7941c2d9b5?auto=format&fit=crop&w=1920&q=80"} 
+    alt="Luz suave y naturaleza en calma" 
+    badgeText="Vínculo Terapéutico y Confianza"
+    quote="Sanar es aprender a mirarse con ternura, desatar viejos nudos y recuperar la confianza en tu camino."
+    subtitle="Acompañamiento clínico respaldado por la evidencia científica y la calidez humana."
+    icon="heart"
+  />
+
+  <!-- Súper-Sección Unificada de Citas y Triaje Clínico (Bloque de Alto Contraste) -->
+  <section id="contacto" class="py-20 sm:py-24 lg:py-28 bg-brand-graphite text-white relative overflow-hidden scroll-mt-20 border-t border-gray-800">
+    <!-- Luces sutiles de fondo en aqua corporativo -->
+    <div class="absolute -top-40 -right-40 w-96 h-96 bg-brand-aqua/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-accent-sky/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <!-- Cabecera Principal del Embudo Unificado -->
+      <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-brand-aqua text-xs font-semibold uppercase tracking-wider border border-white/10">
+          <Calendar class="w-4 h-4 text-brand-aqua" />
+          <span>{siteConfig.citaYContacto?.badge || 'Atención Personalizada y Cita Previa'}</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-light text-white tracking-tight">
+          {siteConfig.citaYContacto?.title || 'Da el primer paso hacia tu bienestar'}
+        </h2>
+        <p class="text-gray-300 text-sm sm:text-base leading-relaxed max-w-xl mx-auto">
+          {siteConfig.citaYContacto?.subtitle || 'Responde a las preguntas de orientación y conoce los pasos para coordinar tu primera sesión presencial en Salamanca o por videoconsulta.'}
+        </p>
+      </div>
+
+      <!-- 1. Asistente Interactivo de Triaje Emocional -->
+      <div class="mb-16">
+        <InteractiveTriage client:visible />
+      </div>
+
+      <!-- 2. Pasos Obligatorios para la Primera Consulta (Flujo Administrativo) -->
+      <div class="max-w-4xl mx-auto space-y-8">
+        
+        <div class="text-center max-w-xl mx-auto space-y-2">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-aqua/20 text-brand-aqua text-xs font-bold uppercase tracking-wider border border-brand-aqua/30">
+            <ClipboardList class="w-3.5 h-3.5 text-brand-aqua" />
+            <span>{siteConfig.citaYContacto?.badge || 'Proceso de Acogida'}</span>
+          </div>
+          <h3 class="text-2xl sm:text-3xl font-semibold text-white">
+            {siteConfig.citaYContacto?.title || 'Pasos obligatorios para coordinar tu cita'}
+          </h3>
+          <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+            {siteConfig.citaYContacto?.bookingStepsDescription || siteConfig.bookingSteps?.description || 'La consulta presencial se ubica en la Calle del Prior, número 5-7, 1º B (Salamanca). Las sesiones tienen una duración de 50 minutos (75 €). En la primera sesión se evalúa el caso clínico y se establecen los objetivos terapéuticos.'}
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+          
+          <!-- Paso 1 Obligatorio: Rellenar cuestionario previo -->
+          <div class="bg-white/10 backdrop-blur-md rounded-3xl p-8 sm:p-9 border border-white/10 flex flex-col justify-between space-y-6 hover:border-brand-aqua/40 transition-colors shadow-xl">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-aqua text-white text-xs font-bold uppercase tracking-wider shadow-sm">
+                  Paso 1
+                </span>
+                <span class="text-xs text-brand-aqua font-medium">Requisito previo</span>
+              </div>
+              
+              <h4 class="text-xl sm:text-2xl font-semibold text-white">
+                {siteConfig.citaYContacto?.questionnaireTitle || 'Rellenar cuestionario previo'}
+              </h4>
+              
+              <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                {siteConfig.citaYContacto?.questionnaireDesc || 'Antes de iniciar el proceso, te invitamos a completar este formulario confidencial de acogida.'}
+              </p>
+              
+              <div class="p-4 rounded-2xl bg-white/5 border border-white/10 text-xs sm:text-sm text-gray-200 italic leading-relaxed">
+                “{siteConfig.citaYContacto?.questionnaireQuote || 'Para agilizar temas de facturación y aprovechar al máximo el tiempo de sesión.'}”
+              </div>
+            </div>
+
+            <div class="pt-2">
+              <a 
+                href={siteConfig.citaYContacto?.questionnaireUrl || "https://docs.google.com/forms/d/e/1FAIpQLSchCicLOpw2Lt_aJ6FGr4VvUC5wAxPSjW_PoVJtpWAE_4jkMg/viewform"} 
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2.5 w-full px-6 py-4 rounded-xl bg-brand-aqua hover:bg-brand-aqua-hover text-white font-semibold text-sm shadow-md hover:shadow-card-hover transition-all duration-300 group"
+              >
+                <ClipboardList class="w-4 h-4 text-white group-hover:scale-110 transition-transform" />
+                <span>Rellenar cuestionario previo</span>
+                <ExternalLink class="w-4 h-4 text-white/80 ml-0.5" />
+              </a>
+            </div>
+          </div>
+
+          <!-- Paso 2 Obligatorio: Disponibilidad horaria -->
+          <div class="bg-white/10 backdrop-blur-md rounded-3xl p-8 sm:p-9 border border-white/10 flex flex-col justify-between space-y-6 hover:border-brand-aqua/40 transition-colors shadow-xl">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-aqua text-white text-xs font-bold uppercase tracking-wider shadow-sm">
+                  Paso 2
+                </span>
+                <span class="text-xs text-brand-aqua font-medium">Asignación clínica</span>
+              </div>
+              
+              <h4 class="text-xl sm:text-2xl font-semibold text-white">
+                {siteConfig.citaYContacto?.availabilityTitle || 'Disponibilidad horaria'}
+              </h4>
+              
+              <!-- Recuadro de aviso con el texto literal solicitado -->
+              <div class="p-4 rounded-xl bg-brand-aqua/15 border border-brand-aqua/30 text-xs sm:text-sm text-white leading-relaxed">
+                <p class="font-bold text-brand-aqua mb-1 flex items-center gap-1.5">
+                  <Clock class="w-3.5 h-3.5 text-brand-aqua" />
+                  <span>Aviso de asignación:</span>
+                </p>
+                <p class="text-gray-100 font-medium">
+                  {siteConfig.citaYContacto?.availabilityNotice || 'Indica si tu disponibilidad es de mañanas, tardes o flexible. En función de esto y tu motivo de consulta se te asignará el profesional que mejor pueda responder a tu demanda.'}
+                </p>
+              </div>
+              
+              <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                Así podremos coordinar tu sesión con <strong class="text-white">Luisa Cofrades</strong> o con el equipo según compatibilidad de agendas.
+              </p>
+            </div>
+
+            <div class="pt-2">
+              <a 
+                href={`https://wa.me/${siteConfig.citaYContacto?.whatsapp || '34675809974'}?text=${encodeURIComponent(siteConfig.citaYContacto?.whatsappMessage || 'Hola, me gustaría solicitar información para concertar una cita. Mi disponibilidad es: ')}`} 
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2.5 w-full px-6 py-4 rounded-xl bg-white hover:bg-gray-100 text-brand-graphite font-semibold text-sm shadow-md transition-all duration-300"
+              >
+                <MessageCircle class="w-4 h-4 text-brand-aqua" />
+                <span>Indicar disponibilidad por WhatsApp</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Reconocimiento del local a pie de calle (Cristalera con flores) en estilo oscuro premium -->
+      <div class="mt-16 max-w-3xl mx-auto bg-white/5 backdrop-blur-md rounded-3xl p-6 sm:p-8 border border-white/10 shadow-lg flex flex-col sm:flex-row items-center gap-6">
+        <div class="w-full sm:w-44 aspect-square rounded-2xl overflow-hidden border border-white/10 shrink-0 shadow-md bg-white/10">
+          <img 
+            src={siteConfig.images?.fachada || "/assets/media/logo_flores.jpg"} 
+            alt="Fachada y cristalera identificativa con flores del gabinete en Salamanca" 
+            width="400"
+            height="400"
+            loading="lazy"
+            decoding="async"
+            class="w-full h-full object-cover"
+          />
+        </div>
+        <div class="space-y-2 text-center sm:text-left">
+          <div class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-brand-aqua">
+            <MapPin class="w-3.5 h-3.5" />
+            <span>Cómo encontrarnos a pie de calle</span>
+          </div>
+          <h4 class="text-base sm:text-lg font-semibold text-white">
+            {siteConfig.citaYContacto?.fachadaTitle || 'Identifica nuestra cristalera al llegar'}
+          </h4>
+          <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+            {siteConfig.citaYContacto?.fachadaText || 'Nuestra entrada cuenta con la cristalera corporativa con motivos florales en Calle del Prior 5-7, 1º B (Salamanca), junto a la Plaza Mayor. Un acceso discreto, accesible y diseñado para tu comodidad y privacidad.'}
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Sección de Preguntas Frecuentes (FAQ) -->
+  <FaqSection />
+
+  <!-- Footer con enlaces legales y acreditaciones -->
+  <Footer config={siteConfig} />
+
+{targetSection && (
+  <script is:inline define:vars={{ targetSection }}>
+    (function () {
+      function scrollToTarget() {
+        const el = document.getElementById(targetSection);
+        if (el) {
+          requestAnimationFrame(() => {
+            el.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+        }
+      }
+      if (document.readyState === "complete" || document.readyState === "interactive") {
+        setTimeout(scrollToTarget, 80);
+      } else {
+        document.addEventListener("DOMContentLoaded", () => setTimeout(scrollToTarget, 80), { once: true });
+      }
+    })();
+  </script>
+)}

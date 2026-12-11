@@ -1,0 +1,23 @@
+---
+export const prerender = false;
+
+import Layout from '../layouts/Layout.astro';
+import LandingContent from '../components/LandingContent.astro';
+import { getSiteConfig } from '../lib/siteConfig';
+import siteData from '../../data.json';
+
+const postsDestacados = (siteData.posts || []).slice(0, 3);
+const siteConfig = await getSiteConfig();
+---
+
+<Layout 
+  title="Nuestro espacio | Luisa Cofrades Psicología"
+  description="Descubre nuestras consultas presenciales en el centro de Salamanca (Calle del Prior 5-7, 1º B) y nuestra modalidad de terapia online segura."
+  canonical="https://luisacofrades.com/nuestro-espacio"
+>
+  <LandingContent 
+    siteConfig={siteConfig} 
+    postsDestacados={postsDestacados} 
+    targetSection="nuestro-espacio" 
+  />
+</Layout>
