@@ -28,138 +28,62 @@
     <priority>0.9</priority>
   </url>
 
-  <!-- Página Sobre Luisa Cofrades -->
-  <url>
-    <loc>https://luisacofrades.com/luisa-cofrades/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- Blog Principal -->
-  <url>
-    <loc>https://luisacofrades.com/blog/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- Artículos de Blog -->
-  <url>
-    <loc>https://luisacofrades.com/blog/supervivencia-emocional-una-ventana-hacia-la-sensibilidad/</loc>
-    <lastmod>2023-11-25</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://luisacofrades.com/blog/que-me-emociona/</loc>
-    <lastmod>2021-11-26</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://luisacofrades.com/blog/carta-a-mi-ansiedad/</loc>
-    <lastmod>2021-11-26</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://luisacofrades.com/blog/el-poder-de-la-dulzura/</loc>
-    <lastmod>2020-12-15</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://luisacofrades.com/blog/no-soy-mentiroso-tengo-miedo-de-decir-la-verdad/</loc>
-    <lastmod>2016-03-04</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://luisacofrades.com/blog/la-paralisis-del-analisis/</loc>
-    <lastmod>2015-04-20</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://luisacofrades.com/blog/historias-con-finales-mas-felices/</loc>
-    <lastmod>2015-02-23</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://luisacofrades.com/blog/cinco-claves-para-tener-relaciones-sanas/</loc>
-    <lastmod>2015-01-19</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://luisacofrades.com/blog/reivindicate/</loc>
-    <lastmod>2015-01-18</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://luisacofrades.com/blog/bienvenidos-a-mi-rincon/</loc>
-    <lastmod>2013-09-07</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <!-- Páginas de Información y Servicios Especializados -->
+  <!-- Páginas de Especialidades (src/pages/[slug].astro) -->
   <url>
     <loc>https://luisacofrades.com/psicoterapia/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://luisacofrades.com/psicoterapia-individual/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://luisacofrades.com/psicoterapia-de-pareja/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://luisacofrades.com/psicoterapia-infanto-juvenil/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://luisacofrades.com/peritajes-psicologicos/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.6</priority>
   </url>
+
+  <!-- Ficha detallada Luisa Cofrades (prioridad reducida para no competir con /sobre-mi) -->
   <url>
-    <loc>https://luisacofrades.com/servicios-en-linea/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://luisacofrades.com/luisa-cofrades/</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.5</priority>
   </url>
 
   <!-- Páginas Legales -->
   <url>
     <loc>https://luisacofrades.com/aviso-legal/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://luisacofrades.com/politica-de-privacidad/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://luisacofrades.com/politica-de-cookies/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

@@ -26,6 +26,9 @@
 /terapias/*          /#servicios        301
 /terapias/           /#servicios        301
 /terapias            /#servicios        301
+/servicios-en-linea/* /#servicios      301
+/servicios-en-linea/  /#servicios      301
+/servicios-en-linea   /#servicios      301
 
 # Feeds, taxonomías y categorías antiguas de WordPress
 /feed/*              /                  301

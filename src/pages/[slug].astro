@@ -11,8 +11,8 @@ import robotsLegosImg from '../assets/media/robots_legos.jpeg';
 import siteData from '../../data.json';
 
 export async function getStaticPaths() {
-  // Excluir slugs reservados y páginas migradas a anclas (ej. formacion-y-educacion -> #emdr)
-  const excluded = ['index', 'sobre-mi', 'contacto', 'aviso-legal', 'politica-de-privacidad', 'politica-de-cookies', 'formacion-y-educacion'];
+  // Excluir slugs reservados y páginas migradas a anclas (ej. formacion-y-educacion -> #emdr, servicios-en-linea -> #servicios)
+  const excluded = ['index', 'sobre-mi', 'contacto', 'aviso-legal', 'politica-de-privacidad', 'politica-de-cookies', 'formacion-y-educacion', 'servicios-en-linea'];
 
   return siteData.servicios
     .filter((s: any) => !excluded.includes(s.slug))
