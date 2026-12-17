@@ -3,7 +3,7 @@
   <!-- Portada / Landing Principal -->
   <url>
     <loc>https://luisacofrades.com/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -11,79 +11,71 @@
   <!-- Secciones Principales Canónicas (Sitelinks) -->
   <url>
     <loc>https://luisacofrades.com/sobre-mi</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://luisacofrades.com/equipo</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://luisacofrades.com/nuestro-espacio</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <!-- Páginas de Especialidades (src/pages/[slug].astro) -->
   <url>
-    <loc>https://luisacofrades.com/psicoterapia/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <loc>https://luisacofrades.com/psicoterapia</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://luisacofrades.com/psicoterapia-individual/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <loc>https://luisacofrades.com/psicoterapia-individual</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://luisacofrades.com/psicoterapia-de-pareja/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <loc>https://luisacofrades.com/psicoterapia-de-pareja</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://luisacofrades.com/psicoterapia-infanto-juvenil/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <loc>https://luisacofrades.com/psicoterapia-infanto-juvenil</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://luisacofrades.com/peritajes-psicologicos/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <loc>https://luisacofrades.com/peritajes-psicologicos</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-  </url>
-
-  <!-- Ficha detallada Luisa Cofrades (prioridad reducida para no competir con /sobre-mi) -->
-  <url>
-    <loc>https://luisacofrades.com/luisa-cofrades/</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
   </url>
 
   <!-- Páginas Legales -->
   <url>
-    <loc>https://luisacofrades.com/aviso-legal/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <loc>https://luisacofrades.com/aviso-legal</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://luisacofrades.com/politica-de-privacidad/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <loc>https://luisacofrades.com/politica-de-privacidad</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://luisacofrades.com/politica-de-cookies/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <loc>https://luisacofrades.com/politica-de-cookies</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

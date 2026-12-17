@@ -14,15 +14,26 @@ interface Props {
 }
 
 const {
-  title = "Psicología para vivir centro de Luisa Cofrades.",
-  description = "¿Cómo podemos ayudarte? Equipo especializado en trauma y experiencias adversas.",
+  title = "Luisa Cofrades Pacheco | Psicología para vivir Salamanca",
+  description = "Luisa Cofrades Pacheco, especialista en psicología sanitaria en Salamanca. Psicoterapia EMDR, trauma complejo, terapia individual, pareja, infancia y online.",
   image = Astro.props.ogImage || "/assets/branding/og-image.jpg",
   type,
   canonical
 } = Astro.props;
 
-const canonicalURL = canonical ? new URL(canonical) : new URL(Astro.url.pathname, Astro.site);
-const ogImageURL = new URL(image, Astro.site);
+const CANONICAL_ORIGIN = 'https://luisacofrades.com';
+const rawPathname = Astro.url.pathname;
+const normalizedPathname = rawPathname !== '/' && rawPathname.endsWith('/')
+  ? rawPathname.slice(0, -1)
+  : rawPathname;
+
+const canonicalURL = canonical
+  ? new URL(canonical)
+  : new URL(normalizedPathname, CANONICAL_ORIGIN);
+if (canonicalURL.pathname !== '/' && canonicalURL.pathname.endsWith('/')) {
+  canonicalURL.pathname = canonicalURL.pathname.slice(0, -1);
+}
+const ogImageURL = new URL(image, CANONICAL_ORIGIN);
 
 const isBlogPost = Astro.url.pathname.startsWith('/blog/') && Astro.url.pathname !== '/blog/' && Astro.url.pathname !== '/blog';
 const ogType = type || (isBlogPost ? 'article' : 'website');
@@ -64,81 +75,105 @@ const ogType = type || (isBlogPost ? 'article' : 'website');
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageURL.href} />
 
-    <!-- Schema.org JSON-LD para Gabinete Sanitario de Psicología y WebSite -->
+    <!-- Schema.org JSON-LD para Gabinete Sanitario de Psicología, WebSite y Luisa Cofrades Pacheco -->
     <script type="application/ld+json" is:inline>
-      [
-        {
-          "@context": "https://schema.org",
-          "@type": "WebSite",
-          "name": "Luisa Cofrades Pacheco - Psicología para vivir",
-          "url": "https://luisacofrades.com",
-          "alternateName": "Gabinete de Psicología Luisa Cofrades",
-          "description": "Centro de Psicología General Sanitaria y Psicoterapia en Salamanca. Especialistas en trauma, EMDR, terapia individual, infanto-juvenil y de pareja.",
-          "inLanguage": "es-ES"
-        },
-        {
-          "@context": "https://schema.org",
-          "@type": ["PsychologicalClinic", "MedicalBusiness"],
-          "name": "Psicología para vivir - Luisa Cofrades Pacheco",
-          "description": "Centro sanitario de psicología y psicoterapia en Salamanca especializado en trauma complejo, apego, EMDR y terapia infanto-juvenil y de adultos.",
-          "image": "https://luisacofrades.com/assets/branding/og-image.jpg",
-          "url": "https://luisacofrades.com",
-          "telephone": "+34675809974",
-          "priceRange": "€€",
-          "identifier": "37-C22-0544",
-          "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "Calle del Prior 5-7, 1º B",
-            "addressLocality": "Salamanca",
-            "postalCode": "37002",
-            "addressRegion": "Salamanca",
-            "addressCountry": "ES"
-          },
-          "geo": {
-            "@type": "GeoCoordinates",
-            "latitude": "40.9650",
-            "longitude": "-5.6640"
-          },
-          "openingHours": "Mo-Fr 09:00-20:00",
-          "medicalSpecialty": [
-            "ClinicalPsychology",
-            "Psychotherapy",
-            "EMDR"
-          ],
-          "hasPart": [
-            {
-              "@type": "WebPage",
-              "name": "Sobre mí",
-              "url": "https://luisacofrades.com/sobre-mi",
-              "description": "Trayectoria, acreditaciones y enfoque terapéutico de Luisa Cofrades Pacheco."
-            },
-            {
-              "@type": "WebPage",
-              "name": "Equipo",
-              "url": "https://luisacofrades.com/equipo",
-              "description": "Equipo de psicólogas sanitarias colaboradoras del centro."
-            },
-            {
-              "@type": "WebPage",
-              "name": "Nuestro espacio",
-              "url": "https://luisacofrades.com/nuestro-espacio",
-              "description": "Instalaciones y consultas en el centro de Salamanca."
-            },
-            {
-              "@type": "WebPage",
-              "name": "Tarifas",
-              "url": "https://luisacofrades.com/#tarifas",
-              "description": "Precios y modalidades de terapia presencial y online."
-            },
-            {
-              "@type": "WebPage",
-              "name": "Contacto",
-              "url": "https://luisacofrades.com/#contacto",
-              "description": "Petición de cita, teléfono, dirección y formulario de consulta."
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://luisacofrades.com/#website",
+            "name": "Luisa Cofrades Pacheco - Psicología para vivir",
+            "url": "https://luisacofrades.com/",
+            "alternateName": "Gabinete de Psicología Luisa Cofrades",
+            "description": "Centro de Psicología General Sanitaria y Psicoterapia en Salamanca. Especialistas en trauma, EMDR, terapia individual, infanto-juvenil y de pareja.",
+            "inLanguage": "es-ES",
+            "publisher": {
+              "@id": "https://luisacofrades.com/#clinic"
             }
-          ]
-        }
-      ]
+          },
+          {
+            "@type": ["PsychologicalClinic", "MedicalBusiness"],
+            "@id": "https://luisacofrades.com/#clinic",
+            "name": "Psicología para vivir - Luisa Cofrades Pacheco",
+            "description": "Centro sanitario de psicología y psicoterapia en Salamanca especializado en trauma complejo, apego, EMDR y terapia infanto-juvenil y de adultos.",
+            "image": "https://luisacofrades.com/assets/branding/og-image.jpg",
+            "url": "https://luisacofrades.com/",
+            "telephone": "+34675809974",
+            "priceRange": "€€",
+            "identifier": "37-C22-0544",
+            "founder": {
+              "@id": "https://luisacofrades.com/#luisa-cofrades-pacheco"
+            },
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Calle del Prior 5-7, 1º B",
+              "addressLocality": "Salamanca",
+              "postalCode": "37002",
+              "addressRegion": "Salamanca",
+              "addressCountry": "ES"
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": "40.9650",
+              "longitude": "-5.6640"
+            },
+            "openingHours": "Mo-Fr 09:00-20:00",
+            "medicalSpecialty": [
+              "ClinicalPsychology",
+              "Psychotherapy",
+              "EMDR"
+            ],
+            "hasPart": [
+              {
+                "@type": "WebPage",
+                "name": "Sobre mí",
+                "url": "https://luisacofrades.com/sobre-mi",
+                "description": "Trayectoria, acreditaciones y enfoque terapéutico de Luisa Cofrades Pacheco."
+              },
+              {
+                "@type": "WebPage",
+                "name": "Equipo",
+                "url": "https://luisacofrades.com/equipo",
+                "description": "Equipo de psicólogas sanitarias colaboradoras del centro."
+              },
+              {
+                "@type": "WebPage",
+                "name": "Nuestro espacio",
+                "url": "https://luisacofrades.com/nuestro-espacio",
+                "description": "Instalaciones y consultas en el centro de Salamanca."
+              },
+              {
+                "@type": "WebPage",
+                "name": "Tarifas",
+                "url": "https://luisacofrades.com/#tarifas",
+                "description": "Precios y modalidades de terapia presencial y online."
+              },
+              {
+                "@type": "WebPage",
+                "name": "Contacto",
+                "url": "https://luisacofrades.com/#contacto",
+                "description": "Petición de cita, teléfono, dirección y formulario de consulta."
+              }
+            ]
+          },
+          {
+            "@type": "Person",
+            "@id": "https://luisacofrades.com/#luisa-cofrades-pacheco",
+            "name": "Luisa Cofrades Pacheco",
+            "jobTitle": "Psicóloga General Sanitaria y Psicoterapeuta EuroPsy",
+            "description": "Psicóloga General Sanitaria colegiada (BI05747) y Psicoterapeuta acreditada EuroPsy en Salamanca. Especialista en EMDR, trauma complejo, apego y Caja de Arena (Sand Play).",
+            "url": "https://luisacofrades.com/",
+            "image": "https://luisacofrades.com/assets/media/luisa_sinperro.jpeg",
+            "worksFor": {
+              "@id": "https://luisacofrades.com/#clinic"
+            },
+            "sameAs": [
+              "https://twitter.com/LCofrades"
+            ]
+          }
+        ]
+      }
     </script>
 
     <!-- Astro View Transitions para navegación fluida SPA -->

@@ -11,11 +11,27 @@ const postsDestacados = (siteData.posts || []).slice(0, 3);
 
 // Configuración dinámica desde Cloudflare KV (con fallback seguro a DEFAULT_CONFIG)
 const siteConfig = await getSiteConfig();
+
+const DEFAULT_HOME_TITLE = 'Luisa Cofrades Pacheco | Psicología para vivir Salamanca';
+const DEFAULT_HOME_DESC = 'Luisa Cofrades Pacheco, especialista en psicología sanitaria en Salamanca. Psicoterapia EMDR, trauma complejo, terapia individual, pareja, infancia y online.';
+const legacyDefaultTitles = ['Psicología para vivir centro de Luisa Cofrades.'];
+const legacyDefaultDescs = [
+  '¿Cómo podemos ayudarte? Equipo especializado en trauma y experiencias adversas con consulta en Salamanca y atención online.',
+  '¿Cómo podemos ayudarte? Equipo especializado en trauma y experiencias adversas.'
+];
+
+const homeTitle = siteConfig.seo?.metaTitle && !legacyDefaultTitles.includes(siteConfig.seo.metaTitle)
+  ? siteConfig.seo.metaTitle
+  : DEFAULT_HOME_TITLE;
+
+const homeDescription = siteConfig.seo?.metaDescription && !legacyDefaultDescs.includes(siteConfig.seo.metaDescription)
+  ? siteConfig.seo.metaDescription
+  : DEFAULT_HOME_DESC;
 ---
 
 <Layout 
-  title={siteConfig.seo?.metaTitle || "Psicología para vivir centro de Luisa Cofrades."} 
-  description={siteConfig.seo?.metaDescription || "¿Cómo podemos ayudarte? Equipo especializado en trauma y experiencias adversas."}
+  title={homeTitle} 
+  description={homeDescription}
   canonical="https://luisacofrades.com/"
 >
   <LandingContent siteConfig={siteConfig} postsDestacados={postsDestacados} />

@@ -2,6 +2,9 @@
 /wp-content/uploads/*  /assets/:splat  301
 
 # Redirecciones de Secciones y Aliases Antiguos (Sitelinks Technical SEO)
+/luisa-cofrades/*    /sobre-mi          301
+/luisa-cofrades/     /sobre-mi          301
+/luisa-cofrades      /sobre-mi          301
 /el-equipo/*         /equipo            301
 /el-equipo/          /equipo            301
 /el-equipo           /equipo            301

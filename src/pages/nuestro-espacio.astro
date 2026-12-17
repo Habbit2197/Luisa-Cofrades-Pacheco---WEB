@@ -2,22 +2,230 @@
 export const prerender = false;
 
 import Layout from '../layouts/Layout.astro';
-import LandingContent from '../components/LandingContent.astro';
+import Footer from '../components/Footer.astro';
 import { getSiteConfig } from '../lib/siteConfig';
-import siteData from '../../data.json';
+import {
+  MapPin,
+  Calendar,
+  Phone,
+  ArrowLeft,
+  ExternalLink,
+  Clock,
+  Globe,
+  ShieldCheck
+} from 'lucide-react';
 
-const postsDestacados = (siteData.posts || []).slice(0, 3);
 const siteConfig = await getSiteConfig();
+const contact = siteConfig.citaYContacto;
+const fachadaImg = siteConfig.images?.fachada || '/assets/media/logo_flores.jpg';
 ---
 
-<Layout 
+<Layout
   title="Nuestro espacio | Luisa Cofrades Psicología"
   description="Descubre nuestras consultas presenciales en el centro de Salamanca (Calle del Prior 5-7, 1º B) y nuestra modalidad de terapia online segura."
   canonical="https://luisacofrades.com/nuestro-espacio"
 >
-  <LandingContent 
-    siteConfig={siteConfig} 
-    postsDestacados={postsDestacados} 
-    targetSection="nuestro-espacio" 
-  />
+  <!-- Cabecera de Subpágina: Nuestro Espacio en Salamanca -->
+  <header class="bg-gradient-to-b from-brand-aqua/10 via-white to-white border-b border-gray-100 pt-12 pb-12 sm:pt-16 sm:pb-16">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <a
+        href="/"
+        class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-brand-aqua hover:text-brand-aqua-dark mb-8 transition-colors group"
+      >
+        <ArrowLeft class="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+        <span>Volver al inicio</span>
+      </a>
+
+      <div class="max-w-3xl space-y-4">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-aqua/10 text-brand-aqua text-xs font-bold uppercase tracking-wider border border-brand-aqua/20">
+          <MapPin class="w-4 h-4 text-brand-aqua" />
+          <span>Dónde Encontrarnos · Salamanca Centro</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-light text-brand-graphite tracking-tight leading-tight">
+          Nuestro <span class="font-semibold text-brand-aqua">espacio terapéutico</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-brand-graphite/80 leading-relaxed">
+          Un entorno de calma en pleno centro de Salamanca, cuidado en cada detalle para inspirar serenidad, intimidad y seguridad desde el instante en que cruzas la puerta.
+        </p>
+
+        <div class="pt-2 flex flex-wrap items-center gap-3">
+          <a
+            href="/#contacto"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-aqua hover:bg-brand-aqua-hover text-white text-sm font-semibold shadow-sm hover:shadow-card-hover transition-all"
+          >
+            <Calendar class="w-4 h-4" />
+            <span>Pedir cita en Salamanca</span>
+          </a>
+          <a
+            href={contact.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-gray-50 border border-gray-200 text-brand-graphite text-sm font-semibold transition-colors shadow-xs"
+          >
+            <span>Abrir en Google Maps</span>
+            <ExternalLink class="w-4 h-4 text-brand-aqua" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Galería del Espacio y Detalles de Sede -->
+  <section class="py-16 sm:py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      <!-- Galería Visual de la Clínica -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="group relative overflow-hidden rounded-2xl border border-gray-100 shadow-sm bg-gray-50">
+          <div class="aspect-[4/3] overflow-hidden">
+            <img
+              src="/assets/media/Espacio_art.jpeg"
+              alt="Acuarela de la consulta principal y sillones de acogida"
+              width="600"
+              height="450"
+              loading="eager"
+              decoding="async"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+          <div class="p-4 bg-white border-t border-gray-100">
+            <h2 class="text-sm font-semibold text-brand-graphite">Consulta Principal</h2>
+            <p class="text-xs text-brand-graphite/60 mt-0.5">Sillones de acogida y diálogo terapéutico</p>
+          </div>
+        </div>
+
+        <div class="group relative overflow-hidden rounded-2xl border border-gray-100 shadow-sm bg-gray-50">
+          <div class="aspect-[4/3] overflow-hidden">
+            <img
+              src="/assets/media/Espacio-2art.jpeg"
+              alt="Acuarela del rincón de reflexión y trabajo clínico"
+              width="600"
+              height="450"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+          <div class="p-4 bg-white border-t border-gray-100">
+            <h2 class="text-sm font-semibold text-brand-graphite">Espacio de Serenidad</h2>
+            <p class="text-xs text-brand-graphite/60 mt-0.5">Ambiente cálido pensado para la regulación somática</p>
+          </div>
+        </div>
+
+        <div class="group relative overflow-hidden rounded-2xl border border-gray-100 shadow-sm bg-gray-50">
+          <div class="aspect-[4/3] overflow-hidden">
+            <img
+              src="/assets/media/ventana_art.jpeg"
+              alt="Acuarela del ventanal y luz natural del centro"
+              width="600"
+              height="450"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+          <div class="p-4 bg-white border-t border-gray-100">
+            <h2 class="text-sm font-semibold text-brand-graphite">Luz Natural</h2>
+            <p class="text-xs text-brand-graphite/60 mt-0.5">Vistas y luminosidad para una respiración tranquila</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fachada e Identificación de Llegada -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#f8fbfa] rounded-3xl p-6 sm:p-10 border border-gray-100">
+        <div class="lg:col-span-5">
+          <img
+            src={fachadaImg}
+            alt="Cristalera corporativa del centro Psicología para Vivir en Salamanca"
+            width="600"
+            height="450"
+            loading="lazy"
+            decoding="async"
+            class="w-full aspect-[4/3] object-cover rounded-2xl shadow-md border border-white"
+          />
+        </div>
+        <div class="lg:col-span-7 space-y-4">
+          <span class="text-xs uppercase tracking-wider text-brand-aqua font-semibold">Acceso al Centro</span>
+          <h2 class="text-2xl sm:text-3xl font-light text-brand-graphite tracking-tight">
+            {contact.fachadaTitle}
+          </h2>
+          <p class="text-sm sm:text-base text-brand-graphite/80 leading-relaxed">
+            {contact.fachadaText}
+          </p>
+          <div class="pt-2 space-y-2 text-xs sm:text-sm text-brand-graphite/80">
+            <p class="flex items-center gap-2">
+              <MapPin class="w-4 h-4 text-brand-aqua shrink-0" />
+              <span><strong>Dirección:</strong> {contact.address}</span>
+            </p>
+            <p class="flex items-center gap-2">
+              <Clock class="w-4 h-4 text-brand-aqua shrink-0" />
+              <span><strong>Horario:</strong> {contact.schedule}</span>
+            </p>
+            <p class="flex items-center gap-2">
+              <ShieldCheck class="w-4 h-4 text-brand-aqua shrink-0" />
+              <span>{contact.addressDetails}</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modalidad Presencial y Online -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="p-8 rounded-3xl bg-gray-50 border border-gray-100 space-y-3">
+          <div class="flex items-center gap-2 text-brand-aqua font-semibold text-xs uppercase tracking-wider">
+            <MapPin class="w-4 h-4" />
+            <span>Consulta Presencial</span>
+          </div>
+          <h2 class="text-xl font-semibold text-brand-graphite">Salamanca Centro</h2>
+          <p class="text-sm text-brand-graphite/80 leading-relaxed">
+            Junto a la Plaza Mayor, en un entorno tranquilo, discreto y acondicionado tanto para sesiones individuales y de pareja como para terapia infanto-juvenil y Caja de Arena (Sand Play).
+          </p>
+        </div>
+
+        <div class="p-8 rounded-3xl bg-gray-50 border border-gray-100 space-y-3">
+          <div class="flex items-center gap-2 text-brand-aqua font-semibold text-xs uppercase tracking-wider">
+            <Globe class="w-4 h-4" />
+            <span>Terapia Online</span>
+          </div>
+          <h2 class="text-xl font-semibold text-brand-graphite">Videoconsulta Segura</h2>
+          <p class="text-sm text-brand-graphite/80 leading-relaxed">
+            Sesiones por videoconsulta confidencial de 50 minutos con la misma cercanía, rigor clínico y continuidad terapéutica desde cualquier ciudad o país.
+          </p>
+        </div>
+      </div>
+
+      <!-- CTA Final -->
+      <div class="bg-brand-graphite text-white p-8 sm:p-10 rounded-3xl text-center space-y-5 shadow-xl">
+        <div class="max-w-xl mx-auto space-y-2">
+          <span class="text-xs uppercase tracking-widest text-brand-aqua font-bold">Reserva tu sesión</span>
+          <h2 class="text-2xl sm:text-3xl font-light text-white tracking-tight">
+            ¿Te gustaría venir a <span class="font-semibold text-brand-aqua">conocernos?</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+            Solicita tu primera consulta presencial en Salamanca u online.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+          <a
+            href="/#contacto"
+            class="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-brand-aqua hover:bg-brand-aqua-hover text-white text-sm font-semibold transition-all shadow-md"
+          >
+            <Calendar class="w-4 h-4" />
+            <span>Concertar cita</span>
+          </a>
+          <a
+            href={`tel:${contact.phone}`}
+            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white text-sm font-semibold transition-all"
+          >
+            <Phone class="w-4 h-4 text-brand-aqua" />
+            <span>{contact.phoneFormatted}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Footer config={siteConfig} />
 </Layout>

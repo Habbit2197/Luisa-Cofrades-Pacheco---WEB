@@ -2,22 +2,248 @@
 export const prerender = false;
 
 import Layout from '../layouts/Layout.astro';
-import LandingContent from '../components/LandingContent.astro';
+import Footer from '../components/Footer.astro';
 import { getSiteConfig } from '../lib/siteConfig';
-import siteData from '../../data.json';
+import {
+  Award,
+  CheckCircle2,
+  Calendar,
+  Phone,
+  ArrowLeft,
+  ShieldCheck,
+  HeartHandshake,
+  GraduationCap,
+  Sparkles,
+  MapPin,
+  Compass
+} from 'lucide-react';
 
-const postsDestacados = (siteData.posts || []).slice(0, 3);
 const siteConfig = await getSiteConfig();
+const about = siteConfig.about;
+const contact = siteConfig.citaYContacto;
+const luisaPhoto = siteConfig.images?.luisaProfile || '/assets/media/luisa_sinperro.jpeg';
 ---
 
-<Layout 
-  title="Sobre mí | Luisa Cofrades Psicología"
-  description="Conoce a Luisa Cofrades Pacheco, Psicóloga General Sanitaria y Psicoterapeuta acreditada EuroPsy en Salamanca. Especialista en EMDR, trauma complejo y apego."
+<Layout
+  title="Sobre mí | Luisa Cofrades Pacheco - Psicóloga Sanitaria Salamanca"
+  description="Conoce a Luisa Cofrades Pacheco, Psicóloga General Sanitaria y Psicoterapeuta acreditada EuroPsy en Salamanca. Especialista en EMDR, trauma complejo, apego y Caja de Arena."
+  image={luisaPhoto}
   canonical="https://luisacofrades.com/sobre-mi"
 >
-  <LandingContent 
-    siteConfig={siteConfig} 
-    postsDestacados={postsDestacados} 
-    targetSection="sobre-mi" 
-  />
+  <!-- Cabecera de Subpágina: Presentación Principal de Luisa Cofrades Pacheco -->
+  <header class="bg-gradient-to-b from-brand-aqua/10 via-white to-white border-b border-gray-100 pt-12 pb-12 sm:pt-16 sm:pb-16">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <a
+        href="/"
+        class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-brand-aqua hover:text-brand-aqua-dark mb-8 transition-colors group"
+      >
+        <ArrowLeft class="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+        <span>Volver al inicio</span>
+      </a>
+
+      <div class="flex flex-col md:flex-row gap-8 lg:gap-12 items-center md:items-start">
+        <!-- Fotografía de Luisa Cofrades Pacheco -->
+        <div class="w-48 sm:w-56 md:w-64 shrink-0">
+          <div class="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-xl border-4 border-white bg-gray-50">
+            <img
+              src={luisaPhoto}
+              alt={`${about.luisaName || 'Luisa Cofrades Pacheco'} - Psicóloga Sanitaria y Directora Clínica`}
+              width="600"
+              height="750"
+              loading="eager"
+              decoding="async"
+              class="w-full h-full object-cover object-top"
+            />
+          </div>
+          <div class="mt-3 text-center">
+            <span class="inline-block px-3 py-1 rounded-full bg-brand-aqua/10 text-brand-aqua text-[11px] font-bold uppercase tracking-wider border border-brand-aqua/20">
+              Col. BI05747 (COP)
+            </span>
+          </div>
+        </div>
+
+        <!-- Título único H1 y acreditación principal -->
+        <div class="flex-1 text-center md:text-left space-y-4">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-aqua/10 text-brand-aqua text-xs font-bold uppercase tracking-wider border border-brand-aqua/20">
+            <Award class="w-4 h-4 text-brand-aqua" />
+            <span>Dirección Clínica &amp; Fundadora</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-light text-brand-graphite tracking-tight leading-tight">
+            Sobre mí: <span class="font-semibold text-brand-aqua">{about.luisaName || 'Luisa Cofrades Pacheco'}</span>
+          </h1>
+
+          <p class="text-base sm:text-lg font-medium text-brand-graphite/90">
+            {about.luisaRole}
+          </p>
+
+          <p class="text-sm text-brand-graphite/75 leading-relaxed max-w-2xl">
+            {about.subtitle}
+          </p>
+
+          <p class="text-xs sm:text-sm text-brand-graphite/70 flex flex-wrap items-center justify-center md:justify-start gap-x-4 gap-y-1 pt-1">
+            <span class="flex items-center gap-1.5">
+              <MapPin class="w-3.5 h-3.5 text-brand-aqua shrink-0" />
+              <span>{contact.address}</span>
+            </span>
+            <span class="flex items-center gap-1.5">
+              <ShieldCheck class="w-3.5 h-3.5 text-brand-aqua shrink-0" />
+              <span>{about.luisaRegNotice}</span>
+            </span>
+          </p>
+
+          <!-- Botones de Acción Directa -->
+          <div class="pt-3 flex flex-wrap items-center justify-center md:justify-start gap-3">
+            <a
+              href="/#contacto"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-aqua hover:bg-brand-aqua-hover text-white text-sm font-semibold shadow-sm hover:shadow-card-hover transition-all"
+            >
+              <Calendar class="w-4 h-4" />
+              <span>Concertar cita</span>
+            </a>
+            <a
+              href={`tel:${contact.phone}`}
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-gray-50 border border-gray-200 text-brand-graphite text-sm font-semibold transition-colors shadow-xs"
+            >
+              <Phone class="w-4 h-4 text-brand-aqua" />
+              <span>{contact.phoneFormatted}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenido Ampliado de Sobre Mí -->
+  <section class="py-16 sm:py-20 bg-white">
+    <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14 text-brand-graphite leading-relaxed">
+      <!-- Bloque 1: Enfoque Clínico desde getSiteConfig() -->
+      <section class="space-y-5">
+        <h2 class="text-2xl sm:text-3xl font-light text-brand-graphite tracking-tight border-b border-gray-100 pb-3 flex items-center gap-2.5">
+          <HeartHandshake class="w-6 h-6 text-brand-aqua" />
+          <span>Psicología para vivir</span>
+        </h2>
+
+        <p class="text-base sm:text-lg text-brand-graphite/85 leading-relaxed">
+          {about.luisaBio1}
+        </p>
+        <p class="text-base sm:text-lg text-brand-graphite/85 leading-relaxed">
+          {about.luisaBio2}
+        </p>
+
+        {about.luisaBadges && about.luisaBadges.length > 0 && (
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-2 text-xs sm:text-sm font-medium text-brand-graphite">
+            {about.luisaBadges.map((badge) => (
+              <div class="flex items-center gap-2 p-3 rounded-xl bg-[#f8fbfa] border border-gray-100">
+                <CheckCircle2 class="w-4 h-4 text-brand-aqua shrink-0" />
+                <span>{badge}</span>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
+      <!-- Bloque 2: Trayectoria y Formación Internacional -->
+      <section class="space-y-5">
+        <h2 class="text-2xl sm:text-3xl font-light text-brand-graphite tracking-tight border-b border-gray-100 pb-3 flex items-center gap-2.5">
+          <GraduationCap class="w-6 h-6 text-brand-aqua" />
+          <span>¿Cuál es mi formación?</span>
+        </h2>
+
+        <p class="text-base sm:text-lg text-brand-graphite/90 leading-relaxed text-justify sm:text-left">
+          Tras un largo proceso de formación y experiencia internacional, aprendiendo y ejerciendo la psicología en lugares tan diversos como la India (técnicas de psicología oriental y meditación), Alemania (salud mental deportiva), Italia (discapacidad), Canadá, México y Suiza (Youth Camp Counselling), llego a Salamanca donde continuo mi formación en su ocho veces centenaria Universidad, realizando el Máster de Intervenciones en Psicoterapia y el de Terapia Sistémica de la Universidad Pontificia de forma conjunta, especializándome en situaciones de pérdida, violencia y crisis. A partir de ahí creo en la formación continua y me decanté por la formación en EMDR y trauma complejo.
+        </p>
+      </section>
+
+      <!-- Bloque 3: Acreditaciones Oficiales -->
+      <section class="space-y-5 bg-[#f8fbfa] p-8 rounded-3xl border border-gray-100">
+        <h2 class="text-xl font-semibold text-brand-graphite flex items-center gap-2">
+          <Sparkles class="w-5 h-5 text-brand-aqua" />
+          <span>Acreditaciones y Colegiación Oficial</span>
+        </h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm font-medium text-brand-graphite/85">
+          <div class="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-gray-100 shadow-xs">
+            <CheckCircle2 class="w-4 h-4 text-brand-aqua shrink-0 mt-0.5" />
+            <span>Psicóloga Sanitaria Acreditada (COP BI05747)</span>
+          </div>
+          <div class="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-gray-100 shadow-xs">
+            <CheckCircle2 class="w-4 h-4 text-brand-aqua shrink-0 mt-0.5" />
+            <span>Psicóloga y Psicoterapeuta EuroPsy certificada</span>
+          </div>
+          <div class="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-gray-100 shadow-xs">
+            <CheckCircle2 class="w-4 h-4 text-brand-aqua shrink-0 mt-0.5" />
+            <span>Miembro División Psicoterapia Consejo General COP</span>
+          </div>
+          <div class="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-gray-100 shadow-xs">
+            <CheckCircle2 class="w-4 h-4 text-brand-aqua shrink-0 mt-0.5" />
+            <span>Especialista EMDR (Miembro Asociación EMDR España)</span>
+          </div>
+          <div class="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-gray-100 shadow-xs">
+            <CheckCircle2 class="w-4 h-4 text-brand-aqua shrink-0 mt-0.5" />
+            <span>Perito Judicial Psicológico acreditada (TSJ CyL)</span>
+          </div>
+          <div class="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-gray-100 shadow-xs">
+            <CheckCircle2 class="w-4 h-4 text-brand-aqua shrink-0 mt-0.5" />
+            <span>Docente externa Máster Psicología General Sanitaria (USAL)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bloque 4: Motivación -->
+      <section class="space-y-5">
+        <h2 class="text-2xl sm:text-3xl font-light text-brand-graphite tracking-tight border-b border-gray-100 pb-3 flex items-center gap-2.5">
+          <Compass class="w-6 h-6 text-brand-aqua" />
+          <span>¿Cuál es mi motivación?</span>
+        </h2>
+
+        <blockquote class="p-8 rounded-3xl bg-brand-aqua/5 border-l-4 border-brand-aqua text-brand-graphite text-base sm:text-lg leading-relaxed space-y-4">
+          <p class="italic text-brand-graphite/95">
+            “Ayudar a las personas a superar resistencias, desbloquear emociones, tomar conciencia de sus propios recursos y ganar la confianza para ponerlos a su servicio. Son casi 25 años acumulando experiencia y ayudando a personas a solventar sus problemas y sortear situaciones críticas.”
+          </p>
+          <p class="font-medium text-brand-graphite not-italic pt-2 border-t border-brand-aqua/15 text-sm sm:text-base">
+            Haber formado parte de sus vidas y su mundo emocional ha sido y es un privilegio y un honor, y por ello, por su confianza, les doy las gracias.
+          </p>
+          <span class="block not-italic text-xs font-semibold text-brand-aqua uppercase tracking-wider pt-1">
+            — {about.luisaName || 'Luisa Cofrades Pacheco'}
+          </span>
+        </blockquote>
+      </section>
+
+      <!-- Bloque CTA Final -->
+      <section class="pt-8 border-t border-gray-100">
+        <div class="bg-brand-graphite text-white p-8 sm:p-10 rounded-3xl text-center space-y-6 shadow-xl">
+          <div class="max-w-xl mx-auto space-y-2">
+            <span class="text-xs uppercase tracking-widest text-brand-aqua font-bold">Inicia tu proceso terapéutico</span>
+            <h2 class="text-2xl sm:text-3xl font-light text-white tracking-tight">
+              ¿Hablamos sobre lo que <span class="font-semibold text-brand-aqua">necesitas?</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+              Atención en consulta presencial en el centro de Salamanca y por videoconsulta online confidencial.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+            <a
+              href="/#contacto"
+              class="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-brand-aqua hover:bg-brand-aqua-hover text-white text-sm font-semibold transition-all shadow-md"
+            >
+              <Calendar class="w-4 h-4" />
+              <span>Concertar cita</span>
+            </a>
+            <a
+              href={`https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(contact.whatsappMessage)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white text-sm font-semibold transition-all"
+            >
+              <span>Escribir por WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </article>
+  </section>
+
+  <Footer config={siteConfig} />
 </Layout>

@@ -389,8 +389,8 @@ export const DEFAULT_CONFIG: SiteConfig = {
     fachadaText: 'Nuestra entrada cuenta con la cristalera corporativa con motivos florales en Calle del Prior 5-7, 1º B (Salamanca), junto a la Plaza Mayor. Un acceso discreto, accesible y diseñado para tu comodidad y privacidad.'
   },
   seo: {
-    metaTitle: 'Psicología para vivir centro de Luisa Cofrades.',
-    metaDescription: '¿Cómo podemos ayudarte? Equipo especializado en trauma y experiencias adversas con consulta en Salamanca y atención online.'
+    metaTitle: 'Luisa Cofrades Pacheco | Psicología para vivir Salamanca',
+    metaDescription: 'Luisa Cofrades Pacheco, especialista en psicología sanitaria en Salamanca. Psicoterapia EMDR, trauma complejo, terapia individual, pareja, infancia y online.'
   },
   images: {
     hero: '/assets/media/tacita.jpeg',

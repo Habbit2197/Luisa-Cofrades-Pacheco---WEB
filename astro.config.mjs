@@ -9,6 +9,7 @@ export const SITE_URL = 'https://luisa-cofrades-pacheco---web.javier-barmont97.w
 // https://astro.build/config
 export default defineConfig({
   site: SITE_URL,
+  trailingSlash: 'never',
   output: 'static',
   adapter: cloudflare({
     prerenderEnvironment: 'node'
